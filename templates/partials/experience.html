@@ -1,0 +1,43 @@
+<section class="section scene" id="experience" data-scene="experience" data-chapter="04" data-chapter-label="The journey" data-bg="#EFFBF8">
+  <span class="section-bg-num" data-parallax-num aria-hidden="true">04</span>
+  <div class="container scene-inner">
+    <header class="section-header" data-reveal>
+      <span class="mono-kicker">Chapter 04 / The journey</span>
+      <h2>{{ d.positioning.section_headlines.experience }}</h2>
+      <p class="section-intro">{{ d.positioning.section_intros.experience }}</p>
+    </header>
+
+    {# Chronological order: Niramaya 2025 -> StudAI One -> SHINE -> NIT Raipur -> Apollo Tyres -> Fidelity "Next" #}
+    {% set chrono_order = [5, 6, 4, 3, 2, 1] %}
+    <div class="journey-stage" id="journey-stage">
+      <div class="journey-rail" aria-hidden="true">
+        <div class="journey-rail-fill" id="journey-rail-fill"></div>
+      </div>
+
+      <div class="journey-track" id="journey-track">
+        {% for target_order in chrono_order %}
+          {% for exp in d.experience if exp.order == target_order %}
+          <article class="card journey-card{% if exp.status == 'current' %} journey-card--next{% endif %}" data-journey-card>
+            <div class="timeline-head">
+              <div>
+                <h3>{{ exp.organization }}</h3>
+                <p style="font-weight: 600; color: var(--purple-deep); margin-top: 0.15rem;">{{ exp.role }}</p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+                {% if exp.status == 'current' %}
+                <span class="chip chip-lime">What's next</span>
+                {% endif %}
+                {% if exp.type %}
+                <span class="chip chip-teal">{{ exp.type }}</span>
+                {% endif %}
+                <span class="chip">{{ exp.dates }}</span>
+              </div>
+            </div>
+            <p>{{ exp.summary }}</p>
+          </article>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

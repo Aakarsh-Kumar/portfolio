@@ -1,0 +1,21 @@
+<section class="section scene" id="interests" data-scene="interests" data-chapter="07" data-chapter-label="Beyond code" data-bg="#E2F7F9">
+  <span class="section-bg-num" data-parallax-num aria-hidden="true">07</span>
+  <div class="container scene-inner">
+    <header class="section-header" data-reveal>
+      <span class="mono-kicker">Chapter 07 / Beyond code</span>
+      <h2>{{ d.positioning.section_headlines.interests }}</h2>
+    </header>
+
+    <div class="interests-viewport">
+      <div class="interests-track" id="interests-track">
+        {% for item in d.interests %}
+        <article class="card interest-slide-card" data-interest-card>
+          <span class="mono-kicker">{{ item.label }}</span>
+          <h3 style="margin-top: 0.5rem;">{{ item.headline }}</h3>
+          <p style="margin-top: 0.65rem;">{{ item.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

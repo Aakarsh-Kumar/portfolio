@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="#hero" class="wordmark" aria-label="{{ d.identity.name }} top">
+      {{ d.identity.initials }}<span class="wordmark-dot" aria-hidden="true"></span>
+    </a>
+
+    <div class="footer-links">
+      {% for s in d.links.social if s.show %}
+      <a href="{{ s.url }}" class="link-underline" target="_blank" rel="noopener">{{ s.label }}</a>
+      {% endfor %}
+      <a href="mailto:{{ d.identity.email }}" class="link-underline">Email</a>
+    </div>
+
+    <p style="font-family: var(--font-mono); font-size: 0.78rem;">
+      &copy; {{ d.meta.last_updated[:4] }} {{ d.identity.name }} &middot; {{ d.identity.location.city }}, {{ d.identity.location.country }}
+    </p>
+  </div>
+</footer>

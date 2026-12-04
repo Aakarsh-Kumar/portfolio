@@ -1,0 +1,134 @@
+<section class="section scene scene-work" id="work" data-scene="work" data-chapter="03" data-chapter-label="What I build" data-bg="#E2F7F9">
+  <span class="section-bg-num" data-parallax-num aria-hidden="true">03</span>
+  <div class="container scene-inner">
+    <header class="section-header work-chapter-head" data-reveal>
+      <span class="mono-kicker">Chapter 03 / What I build</span>
+      <h2>{{ d.positioning.section_headlines.work }}</h2>
+    </header>
+
+    <div class="work-slides-deck" id="work-slides-deck">
+      {% for p in d.projects.featured %}
+      <article class="card project-card work-slide" data-work-slide="{{ p.id }}">
+        <div class="work-slide-grid">
+          <div class="project-body">
+            <div class="project-top-meta">
+              <span class="mono-kicker">{{ p.index }} / {{ p.category }}</span>
+              <span class="chip">{{ p.type }}</span>
+            </div>
+
+            <div>
+              <h3 class="work-slide-title">{{ p.name }}</h3>
+              {% if p.full_name %}
+              <p style="font-size: 0.9rem; margin-top: 0.25rem; color: var(--purple-deep); font-weight: 600;">{{ p.full_name }}</p>
+              {% endif %}
+            </div>
+
+            <p>{{ p.summary }}</p>
+
+            {% if p.context %}
+            <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink);">Context: {{ p.context }}</p>
+            {% endif %}
+
+            {% if p.metrics %}
+            <div class="metric-grid">
+              {% for m in p.metrics %}
+              <div class="metric-block">
+                <span class="metric-val" data-count="{{ m.value }}">{{ m.value }}</span>
+                <span class="metric-label">{{ m.label }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="chip-row">
+              {% for tech in p.stack %}
+              <span class="chip" data-work-chip>{{ tech }}</span>
+              {% endfor %}
+            </div>
+
+            {% if p.url or p.repo %}
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem;">
+              {% if p.url %}
+              <a href="{{ p.url }}" class="btn-pill btn-primary btn-sm" target="_blank" rel="noopener">
+                <span>{{ p.cta or 'Visit project' }}</span>
+                <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+              {% endif %}
+              {% if p.repo %}
+              <a href="{{ p.repo }}" class="btn-pill btn-outline btn-sm" target="_blank" rel="noopener">Source</a>
+              {% endif %}
+            </div>
+            {% else %}
+            {# TODO: Add project URL or GitHub repo link for {{ p.name }} when public #}
+            {% endif %}
+          </div>
+
+          <div class="project-visual vis-{{ 'connextaa' if p.id == 'connextaa' else ('halo' if p.id == 'halo' else ('prism' if p.id == 'prism-live-rag' else 'hydro')) }}" aria-hidden="true">
+            {% if p.id == 'connextaa' %}
+            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-block: auto;">
+              {% for c in p.visual_chips %}
+              <span class="map-pin{% if loop.first %} map-pin--pulse{% endif %}">{{ c }}</span>
+              {% endfor %}
+            </div>
+            {% elif p.id == 'halo' %}
+            <div class="halo-nodes">
+              {% for node in p.visual_nodes %}
+                <span class="halo-node{% if node == 'RL' %} halo-node--rl{% endif %}">{{ node }}</span>
+                {% if not loop.last %}<span class="halo-link"></span>{% endif %}
+              {% endfor %}
+            </div>
+            {% elif p.id == 'prism-live-rag' %}
+            <div class="prism-steps">
+              {% for step in p.pipeline %}
+              <span class="prism-step">{{ step }}</span>
+              {% endfor %}
+            </div>
+            {% else %}
+            <div class="hydro-rings">
+              <span class="hydro-ring"></span>
+              <span class="hydro-ring"></span>
+              <span class="hydro-ring"></span>
+              <span class="hydro-core"></span>
+            </div>
+            {% endif %}
+            <span class="project-visual-caption">{{ p.visual_caption }}</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+
+      <!-- Slide 5: Industry Delivery & Earlier Builds -->
+      <article class="card work-slide work-slide--more" data-work-slide="more">
+        {% if d.projects.industry_project %}
+        <div class="industry-callout-inline">
+          <div>
+            <span class="mono-kicker">Industry Delivery &middot; {{ d.projects.industry_project.organization }}</span>
+            <h3 style="margin-top: 0.35rem;">{{ d.projects.industry_project.name }}</h3>
+            <p style="margin-top: 0.35rem;">{{ d.projects.industry_project.summary }}</p>
+          </div>
+          <span class="chip chip-lime">Signed off by division head</span>
+        </div>
+        {% endif %}
+
+        {% if d.projects.earlier_builds %}
+        <div class="earlier-builds-inline">
+          <span class="mono-kicker">Earlier Builds &amp; Foundations</span>
+          <div class="earlier-grid">
+            {% for b in d.projects.earlier_builds %}
+            <article class="earlier-row" data-work-chip>
+              <div>
+                <h4 style="font-size: 1rem;">{{ b.name }}</h4>
+                <p style="font-size: 0.86rem; margin-top: 0.2rem;">{{ b.short }}</p>
+              </div>
+              {% if b.url %}
+              <a href="{{ b.url }}" class="link-underline" target="_blank" rel="noopener" aria-label="Open {{ b.name }}">View &nearr;</a>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </article>
+    </div>
+  </div>
+</section>

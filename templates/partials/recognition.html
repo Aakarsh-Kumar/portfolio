@@ -1,0 +1,58 @@
+<section class="section scene" id="recognition" data-scene="recognition" data-chapter="06" data-chapter-label="Proof of work" data-bg="#F4EEFF">
+  <span class="section-bg-num" data-parallax-num aria-hidden="true">06</span>
+  <div class="container scene-inner">
+    <header class="section-header" data-reveal>
+      <span class="mono-kicker">Chapter 06 / Proof of work</span>
+      <h2>{{ d.positioning.section_headlines.recognition }}</h2>
+      <p class="section-intro">{{ d.positioning.section_intros.recognition }}</p>
+    </header>
+
+    {# Chronological order: Dec 2024 -> Mar 2025 -> Apr 2025 -> Jan 2026 -> Oct 2026 -> Samsung PRISM (Participation) #}
+    {% set dated_awards = d.awards | rejectattr('date', 'none') | sort(attribute='date') %}
+    {% set undated_awards = d.awards | selectattr('date', 'none') %}
+
+    <div class="recognition-layout">
+      <div class="award-list">
+        {% for a in dated_awards %}
+        <article class="award-row" data-award-row>
+          <div>
+            <h3 style="font-size: 1.05rem;">{{ a.title }}</h3>
+            <p style="font-size: 0.88rem; margin-top: 0.15rem;">{{ a.detail }}</p>
+          </div>
+          <span class="chip chip-lime">{{ a.label }}</span>
+        </article>
+        {% endfor %}
+        {% for a in undated_awards %}
+        <article class="award-row" data-award-row>
+          <div>
+            <h3 style="font-size: 1.05rem;">{{ a.title }}</h3>
+            <p style="font-size: 0.88rem; margin-top: 0.15rem;">{{ a.detail }}</p>
+          </div>
+          <span class="chip">Participation</span>
+        </article>
+        {% endfor %}
+      </div>
+
+      <aside class="card community-card" data-community-card>
+        <span class="mono-kicker">Community &amp; Leadership</span>
+        <h3 style="margin-top: 0.5rem;">{{ d.community.headline }}</h3>
+        <p style="margin-top: 0.85rem;">{{ d.community.text }}</p>
+        {% if d.community.roles %}
+        <div style="margin-top: 1.1rem; display: grid; gap: 0.55rem;">
+          {% for r in d.community.roles %}
+          <div style="padding: 0.6rem 0.75rem; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px;">
+            <div style="font-weight: 700; font-size: 0.92rem; color: var(--surface);">{{ r.org }}</div>
+            <div style="font-size: 0.82rem; color: rgba(255,255,255,0.78);">{{ r.role }} &middot; {{ r.dates }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <div class="chip-row" style="margin-top: 1.15rem;">
+          {% for h in d.community.highlights %}
+          <span class="chip chip-lime">{{ h }}</span>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

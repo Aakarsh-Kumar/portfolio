@@ -1,0 +1,700 @@
+{
+  "meta": {
+    "version": "1.0",
+    "last_updated": "2026-12-05",
+    "note": "Single source of truth for the portfolio site. Fields with visibility 'private' must NOT be rendered publicly or exposed by any public-facing agent."
+  },
+  "identity": {
+    "name": "Aakarsh Kumar",
+    "nickname": "akku",
+    "initials": "AK",
+    "birthday": {
+      "value": "2006-04-25",
+      "visibility": "private"
+    },
+    "age": {
+      "value": 20,
+      "visibility": "private"
+    },
+    "location": {
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "pin": "603203",
+      "visibility": "public_city_only"
+    },
+    "email": "aakarsh2504@gmail.com",
+    "phone": {
+      "value": "+91 62000 50435",
+      "visibility": "private"
+    },
+    "domain": "aakarsh.is-a.dev",
+    "availability": "Open to engineering challenges, internships and thoughtful conversations",
+    "education": {
+      "degree": "B.Tech Computer Science and Engineering",
+      "institution": "SRM Institute of Science and Technology (SRMIST)",
+      "start_year": 2024,
+      "end_year": 2028,
+      "cgpa": 9.23,
+      "cgpa_scale": 10
+    }
+  },
+  "positioning": {
+    "site_title": "Aakarsh Kumar | Building Intelligent & Scalable Systems",
+    "tagline": "Fullstack × Cloud × System Architecture",
+    "eyebrow": "Computer Science Undergraduate",
+    "hero_headline": "Building intelligent & scalable systems.",
+    "hero_lede": "I work across full-stack engineering, cloud infrastructure and system architecture, turning complex ideas into useful, dependable software.",
+    "rotating_roles": [
+      "Full Stack Developer",
+      "Cloud & Systems Engineer",
+      "IoT Enthusiast",
+      "AI/ML Explorer",
+      "Backend Oriented",
+      "SEO Analyst",
+      "Open Source Contributor",
+      "Aviation Enthusiast",
+      "Keyboardist"
+    ],
+    "art_labels": [
+      "Think · Design · Build",
+      "Engineering with intent",
+      "Scroll to explore"
+    ],
+    "meta_strip": [
+      "Chennai, India",
+      "B.Tech CSE · 2024-2028",
+      "CGPA 9.23 / 10"
+    ],
+    "bio_short": "Computer Science undergraduate building full-stack products, intelligent systems and reliable cloud infrastructure.",
+    "bio_long": [
+      "I'm a Computer Science undergraduate at SRM Institute of Science and Technology, interested in how software, data and infrastructure come together to solve real problems.",
+      "My work moves between building full-stack products, experimenting with intelligent systems and studying how to make applications more reliable, efficient and scalable. I enjoy the decisions behind the code just as much as the code itself: architecture, trade-offs, performance and the experience of the people using what we build.",
+      "I taught myself both backend and frontend development, and my goal is to create technology that is impactful and accessible.",
+      "Outside engineering, I'm interested in aviation, entrepreneurship and communities that make learning collaborative."
+    ],
+    "principles": [
+      {
+        "n": "01",
+        "title": "Understand the problem",
+        "text": "Start with constraints, users and the outcome that matters."
+      },
+      {
+        "n": "02",
+        "title": "Design the system",
+        "text": "Think through interfaces, data, infrastructure and failure paths."
+      },
+      {
+        "n": "03",
+        "title": "Build & improve",
+        "text": "Ship, measure and refine with a focus on dependable outcomes."
+      }
+    ],
+    "section_headlines": {
+      "about": "Curious by nature. Engineer by practice.",
+      "work": "Ideas made real.",
+      "experience": "Learning by doing.",
+      "toolkit": "Tools for the job.",
+      "recognition": "A little proof of work.",
+      "interests": "Curiosity has no stack.",
+      "contact": "Have a good problem to solve?"
+    },
+    "section_intros": {
+      "work": "A selection of products, research and engineering experiments. Each one started with a problem worth exploring.",
+      "experience": "A mix of industry projects, product development and research, each adding a different perspective to how I approach engineering.",
+      "toolkit": "A practical toolkit shaped by the products I build and the systems I explore. I choose technology to fit the problem, not the other way around.",
+      "recognition": "I enjoy building with people, learning in public and testing ideas in competitive environments."
+    },
+    "seo": {
+      "description": "Aakarsh Kumar is a Computer Science undergraduate at SRMIST working across full-stack engineering, cloud, AI/ML, IoT and system architecture.",
+      "keywords": [
+        "Aakarsh Kumar",
+        "akku",
+        "SRM",
+        "SRMIST",
+        "Resume",
+        "Full Stack Developer",
+        "Backend Developer",
+        "Cloud",
+        "System Architecture",
+        "AWS",
+        "Flask",
+        "Python",
+        "Next.js",
+        "Web Developer",
+        "Chennai"
+      ],
+      "og_image": "assets/linkedin-banner.webp",
+      "og_url": "https://aakarsh.is-a.dev"
+    }
+  },
+  "links": {
+    "social": [
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/aakarsh-kumar25/",
+        "show": true
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "url": "https://github.com/Aakarsh-Kumar",
+        "show": true
+      },
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/aakarsh_kumar25",
+        "show": false,
+        "note": "Optional, confirm before showing"
+      },
+      {
+        "id": "twitter",
+        "label": "Twitter/X",
+        "url": "https://twitter.com/Aakarsh28960493",
+        "show": false,
+        "note": "Confirm account is still active"
+      },
+      {
+        "id": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/aakarsh.kumar.739326/",
+        "show": false,
+        "note": "Optional, confirm before showing"
+      }
+    ],
+    "old_portfolio": "https://aakarsh.is-a.dev",
+    "resume_pdf": null
+  },
+  "projects": {
+    "featured": [
+      {
+        "id": "connextaa",
+        "index": "01",
+        "name": "Connextaa",
+        "category": "Product Engineering",
+        "type": "Full-stack · Location-aware platform",
+        "summary": "A proximity-based collaboration platform that helps people connect around shared activities, from study sessions to travel, sports and events.",
+        "visual_caption": "Meet nearby. Make something happen.",
+        "visual_chips": [
+          "Study",
+          "Travel",
+          "Sports"
+        ],
+        "metrics": [
+          {
+            "value": "350+",
+            "label": "users supported"
+          },
+          {
+            "value": "50+",
+            "label": "REST endpoints"
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "Express",
+          "PostgreSQL",
+          "PostGIS",
+          "Redis",
+          "Socket.IO"
+        ],
+        "url": "https://connextaa.in",
+        "repo": null,
+        "cta": "Explore Connextaa"
+      },
+      {
+        "id": "halo",
+        "index": "02",
+        "name": "HALO",
+        "full_name": "Hybrid Adaptive Load balancer for Edge computing",
+        "category": "Research",
+        "type": "Reinforcement learning · Edge computing",
+        "summary": "Explores reinforcement-learning-driven load balancing and network offload optimization across edge and cloud.",
+        "visual_caption": "Adaptive resource allocation",
+        "visual_nodes": [
+          "EDGE",
+          "RL",
+          "CLOUD"
+        ],
+        "metrics": [
+          {
+            "value": "80.9%",
+            "label": "network offload reduction"
+          }
+        ],
+        "stack": [
+          "Python",
+          "DQL",
+          "D4PG",
+          "Edge Computing"
+        ],
+        "context": "Research internship, NIT Raipur",
+        "evaluated": [
+          "network offload",
+          "latency",
+          "throughput",
+          "energy efficiency"
+        ],
+        "url": null,
+        "repo": null
+      },
+      {
+        "id": "prism-live-rag",
+        "index": "03",
+        "name": "Prism Live RAG",
+        "category": "GenAI Systems",
+        "type": "Hybrid retrieval · Streaming RAG",
+        "summary": "A streaming retrieval-augmented generation engine combining dense and sparse retrieval, reciprocal-rank fusion and cross-encoder reranking.",
+        "visual_caption": "Retrieve · Rank · Respond",
+        "pipeline": [
+          "Query",
+          "Dense + BM25",
+          "RRF Fusion",
+          "Rerank",
+          "Grounded Answer"
+        ],
+        "metrics": [
+          {
+            "value": "80%",
+            "label": "Success@5 on benchmark"
+          },
+          {
+            "value": "122k",
+            "label": "passages indexed"
+          }
+        ],
+        "stack": [
+          "Python",
+          "LanceDB",
+          "BM25",
+          "BGE-small",
+          "Docker"
+        ],
+        "context": "Samsung PRISM Hackathon",
+        "url": null,
+        "repo": null
+      },
+      {
+        "id": "hydrosense",
+        "index": "04",
+        "name": "HydroSense",
+        "category": "Intelligent IoT",
+        "type": "IoT · Anomaly detection",
+        "summary": "A hybrid water-monitoring system using sensor streams and machine-learning models to identify anomalies and surface actionable alerts.",
+        "visual_caption": "Sense · Detect · Alert",
+        "metrics": [
+          {
+            "value": "1st",
+            "label": "place, GeoNova '25"
+          }
+        ],
+        "stack": [
+          "ESP8266",
+          "Isolation Forest",
+          "LSTM",
+          "AWS IoT Core"
+        ],
+        "url": null,
+        "repo": null
+      }
+    ],
+    "industry_project": {
+      "id": "design-process-flow-tool",
+      "name": "Tool for Design Process Flow Management",
+      "organization": "Apollo Tyres, Global R&D",
+      "summary": "Designed and delivered for the Design & Mould Engineering team; received mentor and division-head sign-off."
+    },
+    "earlier_builds": [
+      {
+        "name": "Quiz-OnGo",
+        "description": "Tkinter-based PC app for online tests, with admin panels, cloud database integration and remote testing.",
+        "short": "Desktop testing application · Tkinter",
+        "url": "https://github.com/Aakarsh-Kumar/Quiz-OnGo"
+      },
+      {
+        "name": "NationVaccination",
+        "description": "COVID-era web app that notified users when vaccine slots opened in their area, using the CoWIN API.",
+        "short": "Vaccine-slot notification app · CoWIN API",
+        "url": "https://github.com/Aakarsh-Kumar/nationvaccination"
+      },
+      {
+        "name": "Chatoos",
+        "description": "Real-time chat app using Flask-SocketIO, MongoDB and Google OAuth, with group chat rooms and push notifications.",
+        "short": "Real-time chat · Flask-SocketIO · MongoDB",
+        "url": "https://github.com/Aakarsh-Kumar/chatoos"
+      },
+      {
+        "name": "realmSRM",
+        "description": "Club website for SRM. Led as Project Manager, handling backend development and payment gateway integration.",
+        "short": "Club platform · Backend & payment integration",
+        "url": "https://realmsrm.vercel.app/"
+      },
+      {
+        "name": "Aakarsh Classes",
+        "description": "Frontend learning project that evolved into a coaching-class registration system.",
+        "short": "Coaching registration · Frontend",
+        "url": "https://aakarsh-kumar.github.io/aakarshclasses/",
+        "note": "Confirm still live"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "order": 1,
+      "organization": "Fidelity Investments",
+      "role": "Incoming Intern",
+      "dates": "2026, upcoming",
+      "status": "current",
+      "summary": "Selected through SRM on-campus placements for an internship opportunity at Fidelity Investments.",
+      "note": "Update with a real start date if it has changed"
+    },
+    {
+      "order": 2,
+      "organization": "Apollo Tyres, Global R&D",
+      "role": "R&D Project Intern",
+      "dates": "Apr - Oct 2026",
+      "type": "Industrial project",
+      "summary": "Designed and delivered a Tool for Design Process Flow Management for the Design & Mould Engineering team. The solution received mentor and division-head sign-off."
+    },
+    {
+      "order": 3,
+      "organization": "National Institute of Technology, Raipur",
+      "role": "Research Intern, Computer Science",
+      "dates": "May - Jun 2026",
+      "summary": "Worked on HALO, a reinforcement-learning-based load balancer for edge computing. Evaluated network offload, latency, throughput and energy-efficiency improvements."
+    },
+    {
+      "order": 4,
+      "organization": "SRMIST, SHINE",
+      "role": "Software Engineer Intern",
+      "dates": "Apr - Jul 2026",
+      "summary": "Built frontend and backend modules, API integrations and database components for student data, attendance and parent communication workflows. Supported production testing and release; application support continues through April 2028."
+    },
+    {
+      "order": 5,
+      "organization": "Niramaya Health-Tech",
+      "role": "Software Engineering Intern",
+      "dates": "Mar - Jun 2025",
+      "summary": "Built React components and REST integrations for healthcare dashboards, and worked on GCP-hosted IoT monitoring pipelines and secure AWS storage."
+    },
+    {
+      "order": 6,
+      "organization": "StudAI One",
+      "role": "Core Technology Intern",
+      "dates": "Feb - Apr 2026",
+      "summary": "Led and coordinated a team of 35+ interns across tech and product teams, working closely with founders to manage and scale multiple products in parallel."
+    }
+  ],
+  "skills": {
+    "application_engineering": {
+      "description": "Building user-facing products, APIs and real-time experiences.",
+      "items": [
+        "Python",
+        "Java",
+        "C++",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "Flask",
+        "Flask-SocketIO",
+        "Tkinter",
+        "REST APIs",
+        "Socket.IO",
+        "Google OAuth",
+        "Forward Deployed Engineering (FDE)"
+      ]
+    },
+    "data_and_persistence": {
+      "description": "Designing data models, spatial queries, caching and retrieval.",
+      "items": [
+        "PostgreSQL",
+        "PostGIS",
+        "Prisma",
+        "MySQL",
+        "MongoDB",
+        "Redis",
+        "LanceDB",
+        "Vector Databases",
+        "SQL"
+      ]
+    },
+    "cloud_and_delivery": {
+      "description": "Deploying and operating applications with cloud and container tooling.",
+      "items": [
+        "AWS",
+        "AWS Auto Scaling",
+        "AWS KMS",
+        "GCP",
+        "OCI",
+        "Docker",
+        "Kubernetes",
+        "NGINX",
+        "Jenkins",
+        "GitHub",
+        "CI/CD"
+      ]
+    },
+    "ai_and_intelligent_systems": {
+      "description": "Exploring retrieval, machine learning and reinforcement learning.",
+      "items": [
+        "RAG",
+        "BM25",
+        "Dense Retrieval",
+        "Reranking",
+        "Prompt Engineering",
+        "AWS SageMaker",
+        "LSTM",
+        "Isolation Forest",
+        "Reinforcement Learning",
+        "OpenCV"
+      ]
+    },
+    "iot": {
+      "items": [
+        "ESP8266",
+        "Arduino",
+        "Sensor pipelines",
+        "AWS IoT Core"
+      ]
+    },
+    "tools": {
+      "items": [
+        {
+          "name": "Git & GitHub",
+          "url": "https://github.com/Aakarsh-Kumar"
+        },
+        {
+          "name": "Excalidraw",
+          "url": "https://excalidraw.com/"
+        },
+        {
+          "name": "Figma",
+          "url": "https://www.figma.com/"
+        },
+        {
+          "name": "Postman",
+          "url": "https://www.postman.com/"
+        }
+      ]
+    },
+    "other": [
+      "SEO analysis and optimization"
+    ],
+    "banner_logo_strip": [
+      "Python",
+      "Next.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "OCI",
+      "GCP"
+    ]
+  },
+  "certifications": [
+    {
+      "name": "AWS Certified Solutions Architect – Associate",
+      "issuer": "Amazon Web Services",
+      "badge": "aws-solutions-architect-associate",
+      "verify_url": "https://www.credly.com/badges/35e6d4fa-d04b-4cdb-88f6-3ffadee5d15e/linked_in_profile",
+      "credential_id": "c22bbd51289a4c33bad1b38bd02b6c06"
+    },
+    {
+      "name": "AWS Certified Machine Learning Engineer – Associate",
+      "issuer": "Amazon Web Services",
+      "badge": "aws-ml-engineer-associate",
+      "verify_url": "https://www.credly.com/badges/d8735ab1-020c-48f0-8329-015469a217d6/linked_in_profile",
+      "credential_id": "db78454806c24fc5909710fc4786791e"
+    },
+    {
+      "name": "AWS Certified AI Practitioner",
+      "issuer": "Amazon Web Services",
+      "badge": "aws-ai-practitioner",
+      "verify_url": "https://www.credly.com/badges/922238b3-54b0-4148-9586-7877f510beed/linked_in_profile",
+      "credential_id": "fa92eeae1e974ccc8bb233b50df76829"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "badge": "aws-cloud-practitioner",
+      "verify_url": "https://www.credly.com/badges/a69beafa-de9b-45d7-bf68-b3360603fff4/linked_in_profile",
+      "credential_id": "6b427ded13864b029fe480d690cfca8a"
+    },
+    {
+      "name": "GitHub Foundations",
+      "issuer": "GitHub",
+      "badge": "github-foundations",
+      "verify_url": "https://learn.microsoft.com/api/credentials/share/en-us/AakarshKumar/CD02207FC4CFD69D?sharingId",
+      "credential_id": "CD02207FC4CFD69D"
+    },
+    {
+      "name": "Data Base Management System",
+      "issuer": "NPTEL",
+      "badge": null,
+      "verify_url": "https://nptel.ac.in/noc/E_Certificate/NOC26CS39S38040017203135422",
+      "credential_id": "NPTEL26CS39S380400172"
+    }
+  ],
+  "awards": [
+    {
+      "date": "2026-10",
+      "label": "Oct 2026",
+      "title": "2nd Place · AWS Jam Journey",
+      "detail": "Cloud security challenge"
+    },
+    {
+      "date": "2026-01",
+      "label": "Jan 2026",
+      "title": "2nd Runner-up · Techno Hackathon",
+      "detail": "Enterprise-scale systems project"
+    },
+    {
+      "date": "2025-04",
+      "label": "Apr 2025",
+      "title": "Winner · GeoNova '25",
+      "detail": "Hybrid ML + IoT water monitoring (HydroSense)"
+    },
+    {
+      "date": "2025-03",
+      "label": "Mar 2025",
+      "title": "Runner-up · Producting 101",
+      "detail": "Full-stack networking platform"
+    },
+    {
+      "date": "2024-12",
+      "label": "Dec 2024",
+      "title": "Runner-up · INN-ING 2K24",
+      "detail": "IoT cognitive digital twin"
+    },
+    {
+      "date": null,
+      "label": "",
+      "title": "Samsung PRISM Hackathon",
+      "detail": "Prism Live RAG",
+      "note": "Placing not stated, show as participation only"
+    }
+  ],
+  "community": {
+    "headline": "Better engineering happens together.",
+    "text": "Across student clubs and labs at SRMIST, I've grown from member to technical leadership—including AWS Student Builder Group Leader, Technical Director at Newton School Coding Club (NSCC) SRMIST, and Next Tech Lab.",
+    "highlights": [
+      "AWS Student Builder Group Leader",
+      "Technical Director, NSCC SRMIST",
+      "Member & Associate, Next Tech Lab"
+    ],
+    "roles": [
+      {
+        "org": "AWS Student Builder Group at SRMIST",
+        "role": "AWS Student Builder Group Leader (prev. Director of Technical, Builder)",
+        "dates": "Nov 2025 - Present"
+      },
+      {
+        "org": "Newton School Coding Club (NSCC) SRMIST",
+        "role": "Technical Director (prev. Associate Director, Associate, Member)",
+        "dates": "Oct 2024 - Jul 2026"
+      },
+      {
+        "org": "Next Tech Lab",
+        "role": "Member & Associate",
+        "dates": "Nov 2024 - May 2026"
+      }
+    ]
+  },
+  "interests": [
+    {
+      "id": "aviation",
+      "label": "Aviation",
+      "headline": "Aircraft, systems & flight operations.",
+      "text": "A long-running interest in aircraft systems, airline operations and aviation technology. Experience in Infinite Flight as a Grade 4 pilot and IFATC specialist (virtual air traffic control), plus Microsoft Flight Simulator."
+    },
+    {
+      "id": "entrepreneurship",
+      "label": "Entrepreneurship",
+      "headline": "Ideas into useful products.",
+      "text": "Interested in product thinking, user needs, market-driven solutions, user engagement and the journey from a technical idea to something people actually use."
+    },
+    {
+      "id": "beyond-tech",
+      "label": "Beyond tech",
+      "headline": "Technology that is intuitive and ethical.",
+      "text": "Human-computer interaction, cognitive ergonomics and digital sustainability, ensuring technology is intuitive, ethical and future-proof."
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "headline": "Systems, data and networks.",
+      "text": "Computational modeling, data-driven solutions, IoT, system architecture and networking."
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "headline": "Keyboardist.",
+      "text": "Plays keyboard."
+    }
+  ],
+  "contact": {
+    "kicker": "Start a conversation",
+    "headline": "Have a good problem to solve?",
+    "text": "I'm always open to thoughtful conversations, interesting engineering challenges and opportunities to build.",
+    "actions": [
+      {
+        "label": "Email me",
+        "url": "mailto:aakarsh2504@gmail.com",
+        "style": "primary"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/aakarsh-kumar25/",
+        "style": "outline"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Aakarsh-Kumar",
+        "style": "outline"
+      }
+    ],
+    "form_fields": [
+      "name",
+      "email",
+      "subject",
+      "message"
+    ]
+  },
+  "legacy_stats": {
+    "note": "From the previous site. Include only if still accurate.",
+    "happy_clients": 6,
+    "projects": 20,
+    "support_hours": 300,
+    "awards": 5,
+    "experience_claim": "Four years of experience (reword or tie to specific work)"
+  },
+  "technical": {
+    "google_tag_manager_id": "GTM-MVCFX4P",
+    "recaptcha_site_key": "6LdD_9cqAAAAAKz6qv46_FywT1aGRBdgU-0ahDTi",
+    "legacy_contact_endpoint": "api/contact",
+    "assets": {
+      "banner": "assets/linkedin-banner.webp",
+      "banner_source": "Aakarsh_Banner.png",
+      "profile_image": "assets/profile-img.jpg",
+      "favicon": "assets/favicon.png"
+    }
+  },
+  "open_items": [
+    "Add GitHub repo links for HALO, Prism Live RAG and HydroSense",
+    "Add certification verification URLs and credential IDs (Credly / AWS / GitHub)",
+    "Add resume PDF link",
+    "Confirm Fidelity start date and StudAI One month range",
+    "Clarify overlap between Apollo Tyres, NIT Raipur and SHINE (part-time / remote?)",
+    "Confirm whether Twitter/X, Facebook and Aakarsh Classes are still active"
+  ]
+}

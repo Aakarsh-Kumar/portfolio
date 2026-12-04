@@ -1,0 +1,94 @@
+/* Self-hosted fonts (woff2) */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/poppins-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../fonts/poppins-800.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/manrope-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/manrope-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/manrope-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/dm-mono-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/dm-mono-500.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+
+  /* Core Palette (from Aakarsh_Banner.png) */
+  --bg: #EFFBF8;
+  --bg-alt: #E3F6F1;
+  --surface: #FFFFFF;
+  --ink: #0B0B0F;
+  --ink-soft: #4A4A55;
+  --purple: #9B51F5;
+  --purple-deep: #7A34D6;
+  --teal: #52C5CF;
+  --lime: #EDFF3A;
+  --line: rgba(11, 11, 15, 0.12);
+  --danger: #C92A42;
+  --success: #0E7C5B;
+
+  /* Typography */
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry & Borders */
+  --border-ink: 1.5px solid var(--ink);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-hard-sm: 4px 4px 0 var(--ink);
+  --shadow-hard-lg: 8px 8px 0 var(--ink);
+
+  /* Layout */
+  --container: 1200px;
+  --nav-height: 76px;
+  --section-pad: clamp(4.5rem, 8vw, 7.5rem);
+}

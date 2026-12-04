@@ -1,0 +1,45 @@
+<section class="section scene" id="about" data-scene="about" data-chapter="02" data-chapter-label="Who I am" data-bg="#FFFFFF">
+  <span class="section-bg-num" data-parallax-num aria-hidden="true">02</span>
+  <div class="container scene-inner">
+    <header class="section-header" data-reveal>
+      <span class="mono-kicker">Chapter 02 / Who I am</span>
+      <h2>{{ d.positioning.section_headlines.about }}</h2>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-story">
+        {% for para in d.positioning.bio_long %}
+        <p class="story-step" data-about-line>{{ para }}</p>
+        {% endfor %}
+      </div>
+
+      <aside class="about-aside">
+        <div class="card edu-card story-step" data-about-edu>
+          <span class="mono-kicker">Education</span>
+          <h3 style="margin-top: 0.5rem;">{{ d.identity.education.degree }}</h3>
+          <p style="margin-top: 0.35rem;">{{ d.identity.education.institution }}</p>
+          <div class="edu-meta">
+            <span class="chip chip-lime">{{ d.identity.education.start_year }} &ndash; {{ d.identity.education.end_year }}</span>
+            <span class="chip chip-purple">CGPA {{ d.identity.education.cgpa }} / {{ d.identity.education.cgpa_scale }}</span>
+            <span class="chip">{{ d.identity.location.city }}, {{ d.identity.location.country }}</span>
+          </div>
+        </div>
+
+        <div class="card story-step" data-about-edu>
+          <span class="mono-kicker">Currently</span>
+          <p style="margin-top: 0.5rem; color: var(--ink); font-weight: 500;">{{ d.identity.availability }}</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="principles-grid">
+      {% for pr in d.positioning.principles %}
+      <article class="card principle-card story-step" data-about-principle>
+        <span class="principle-num">{{ pr.n }}</span>
+        <h3>{{ pr.title }}</h3>
+        <p>{{ pr.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

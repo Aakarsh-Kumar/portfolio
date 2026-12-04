@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% if d.technical.google_tag_manager_id %}
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != "dataLayer" ? "&l=" + l : "";
+      j.async = true;
+      j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, "script", "dataLayer", "{{ d.technical.google_tag_manager_id }}");
+  </script>
+  <!-- End Google Tag Manager -->
+  {% endif %}
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ d.positioning.site_title }}{% endblock %}</title>
+  <meta name="description" content="{{ d.positioning.seo.description }}" />
+  <meta name="keywords" content="{{ d.positioning.seo.keywords | join(', ') }}" />
+
+  <meta property="og:title" content="{{ d.positioning.site_title }}" />
+  <meta property="og:description" content="{{ d.positioning.seo.description }}" />
+  <meta property="og:image" content="{{ url_for('static', filename='img/profile-img.jpg', _external=True) }}" />
+  <meta property="og:url" content="{{ d.positioning.seo.og_url }}" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="{{ asset_url('img/favicon.png') }}" />
+  <link rel="apple-touch-icon" href="{{ asset_url('img/favicon.png') }}" />
+
+  <link rel="preload" href="{{ asset_url('fonts/poppins-800.woff2') }}" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="{{ asset_url('fonts/manrope-400.woff2') }}" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="{{ asset_url('css/tokens.css') }}" />
+  <link rel="stylesheet" href="{{ asset_url('css/base.css') }}" />
+  <link rel="stylesheet" href="{{ asset_url('css/components.css') }}" />
+  <link rel="stylesheet" href="{{ asset_url('css/sections.css') }}" />
+  <link rel="stylesheet" href="{{ asset_url('css/motion.css') }}" />
+  <link rel="stylesheet" href="{{ asset_url('css/story.css') }}" />
+
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body class="story-enabled">
+  {% if d.technical.google_tag_manager_id %}
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ d.technical.google_tag_manager_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  {% endif %}
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link skip-contact-link" href="#contact">Skip to contact</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Persistent Fixed Geometric Stage (behind content, morphs across chapters) -->
+  <div class="story-stage" id="story-stage" aria-hidden="true">
+    <svg class="story-stage-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <g id="stage-ring-outer" style="transform-origin: 1060px 440px;">
+        <circle cx="1060" cy="440" r="240" stroke="#0B0B0F" stroke-opacity="0.1" stroke-width="1.5" stroke-dasharray="8 10" />
+      </g>
+      <g id="stage-ring-inner" style="transform-origin: 1060px 440px;">
+        <circle cx="1060" cy="440" r="155" stroke="#9B51F5" stroke-opacity="0.28" stroke-width="1.75" />
+      </g>
+      <g transform="translate(810, 120) rotate(-18)">
+        <g id="stage-tube-teal">
+          <rect x="0" y="0" width="200" height="66" rx="33" fill="#52C5CF" stroke="#0B0B0F" stroke-width="2.5" />
+          <rect x="18" y="16" width="164" height="34" rx="17" fill="#EFFBF8" stroke="#0B0B0F" stroke-width="2" />
+          <circle cx="166" cy="33" r="9" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2" />
+        </g>
+      </g>
+      <g transform="translate(1120, 620) rotate(-22)">
+        <g id="stage-tube-purple">
+          <rect x="0" y="0" width="230" height="68" rx="34" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2.5" />
+          <rect x="18" y="17" width="194" height="34" rx="17" fill="#FFFFFF" stroke="#0B0B0F" stroke-width="2" />
+          <circle cx="38" cy="34" r="9" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2" />
+        </g>
+      </g>
+      <g transform="translate(970, 345)">
+        <g id="stage-iso-box">
+          <polygon points="90,0 170,44 90,88 10,44" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="10,44 90,88 90,174 10,130" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="170,44 90,88 90,174 170,130" fill="#52C5CF" stroke="#0B0B0F" stroke-width="2.5" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g transform="translate(825, 495)">
+        <g id="stage-chip">
+          <rect x="12" y="12" width="72" height="72" rx="14" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2.5" />
+          <rect x="28" y="28" width="40" height="40" rx="6" fill="#0B0B0F" />
+          <rect x="36" y="36" width="11" height="11" fill="#EDFF3A" />
+          <rect x="49" y="49" width="11" height="11" fill="#52C5CF" />
+          <line x1="30" y1="2" x2="30" y2="12" stroke="#0B0B0F" stroke-width="2.5" />
+          <line x1="48" y1="2" x2="48" y2="12" stroke="#0B0B0F" stroke-width="2.5" />
+          <line x1="66" y1="2" x2="66" y2="12" stroke="#0B0B0F" stroke-width="2.5" />
+          <line x1="30" y1="84" x2="30" y2="94" stroke="#0B0B0F" stroke-width="2.5" />
+          <line x1="48" y1="84" x2="48" y2="94" stroke="#0B0B0F" stroke-width="2.5" />
+          <line x1="66" y1="84" x2="66" y2="94" stroke="#0B0B0F" stroke-width="2.5" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Branded Intro (shown once per session, skippable) -->
+  <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+    <div class="intro-mark">{{ d.identity.initials }}<span class="wordmark-dot"></span></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}#hero" class="wordmark" aria-label="{{ d.identity.name }} home">
+        {{ d.identity.initials }}<span class="wordmark-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav-desktop" id="nav-desktop" aria-label="Primary navigation">
+        <div class="nav-indicator" id="nav-indicator" aria-hidden="true"></div>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#work" class="nav-link" data-nav="work">Work</a>
+        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+        <a href="#toolkit" class="nav-link" data-nav="toolkit">Toolkit</a>
+        <a href="#recognition" class="nav-link" data-nav="recognition">Recognition</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-pill btn-outline btn-sm story-mode-btn" id="story-mode-toggle" aria-pressed="false" title="Toggle simple stacked page view">
+          Simple view
+        </button>
+        {% if d.links.resume_pdf %}
+        <a href="{{ d.links.resume_pdf }}" class="btn-pill btn-outline btn-sm" target="_blank" rel="noopener">Resume</a>
+        {% else %}
+        {# TODO: Add resume PDF link when available #}
+        {% endif %}
+        <a href="#contact" class="btn-pill btn-primary btn-sm">
+          <span>Let's talk</span>
+          <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+    <div class="mobile-drawer-top">
+      <span class="wordmark">{{ d.identity.initials }}<span class="wordmark-dot" aria-hidden="true"></span></span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#about" class="mobile-nav-link"><span>About</span><span class="num">01</span></a></li>
+      <li><a href="#work" class="mobile-nav-link"><span>Selected Work</span><span class="num">02</span></a></li>
+      <li><a href="#experience" class="mobile-nav-link"><span>Experience</span><span class="num">03</span></a></li>
+      <li><a href="#toolkit" class="mobile-nav-link"><span>Toolkit</span><span class="num">04</span></a></li>
+      <li><a href="#recognition" class="mobile-nav-link"><span>Recognition</span><span class="num">05</span></a></li>
+      <li><a href="#contact" class="mobile-nav-link"><span>Contact</span><span class="num">06</span></a></li>
+    </ul>
+    <div class="chip-row">
+      {% for s in d.links.social if s.show %}
+      <a href="{{ s.url }}" class="btn-pill btn-outline btn-sm" target="_blank" rel="noopener">{{ s.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Fixed Chapter Progress Rail -->
+  <nav class="chapter-rail" id="chapter-rail" aria-label="Story chapters">
+    <a href="#hero" class="rail-dot is-active" data-rail="hero" aria-label="01 Hello"><span class="rail-label">01 Hello</span></a>
+    <a href="#about" class="rail-dot" data-rail="about" aria-label="02 Who I am"><span class="rail-label">02 Who I am</span></a>
+    <a href="#work" class="rail-dot" data-rail="work" aria-label="03 What I build"><span class="rail-label">03 What I build</span></a>
+    <a href="#experience" class="rail-dot" data-rail="experience" aria-label="04 The journey"><span class="rail-label">04 The journey</span></a>
+    <a href="#toolkit" class="rail-dot" data-rail="toolkit" aria-label="05 The toolkit"><span class="rail-label">05 The toolkit</span></a>
+    <a href="#recognition" class="rail-dot" data-rail="recognition" aria-label="06 Proof of work"><span class="rail-label">06 Proof of work</span></a>
+    <a href="#interests" class="rail-dot" data-rail="interests" aria-label="07 Beyond code"><span class="rail-label">07 Beyond code</span></a>
+    <a href="#contact" class="rail-dot" data-rail="contact" aria-label="08 Let's talk"><span class="rail-label">08 Let's talk</span></a>
+  </nav>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'partials/footer.html' %}
+
+  <a href="#hero" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </a>
+
+  <script src="{{ asset_url('js/vendor/gsap.min.js') }}" defer></script>
+  <script src="{{ asset_url('js/vendor/ScrollTrigger.min.js') }}" defer></script>
+  <script src="{{ asset_url('js/main.js') }}" defer></script>
+  <script src="{{ asset_url('js/motion.js') }}" defer></script>
+  <script src="{{ asset_url('js/story.js') }}" defer></script>
+  <script src="{{ asset_url('js/contact.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<section class="section scene" id="toolkit" data-scene="toolkit" data-chapter="05" data-chapter-label="The toolkit" data-bg="#FFFFFF">
+  <span class="section-bg-num" data-parallax-num aria-hidden="true">05</span>
+  <div class="container scene-inner">
+    <header class="section-header" data-reveal>
+      <span class="mono-kicker">Chapter 05 / The toolkit</span>
+      <h2>{{ d.positioning.section_headlines.toolkit }}</h2>
+      <p class="section-intro">{{ d.positioning.section_intros.toolkit }}</p>
+    </header>
+
+    {% set groups = [
+      ('Application Engineering', d.skills.application_engineering),
+      ('Data & Persistence', d.skills.data_and_persistence),
+      ('Cloud & Delivery', d.skills.cloud_and_delivery),
+      ('AI & Intelligent Systems', d.skills.ai_and_intelligent_systems)
+    ] %}
+
+    <div class="toolkit-grid">
+      {% for title, group in groups %}
+      <article class="card" data-toolkit-group>
+        <h3>{{ title }}</h3>
+        <p style="margin-top: 0.35rem; margin-bottom: 0.85rem;">{{ group.description }}</p>
+        <div class="chip-row">
+          {% for item in group['items'] %}
+          <span class="chip">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="logo-strip" data-toolkit-strip aria-label="Core stack">
+      <span class="mono-kicker" style="margin-right: 0.5rem;">Core Stack:</span>
+      {% for logo in d.skills.banner_logo_strip %}
+      <span class="chip chip-purple">{{ logo }}</span>
+      {% endfor %}
+      {% for iot_item in d.skills.iot['items'] %}
+      <span class="chip chip-teal">{{ iot_item }}</span>
+      {% endfor %}
+    </div>
+
+    {% if d.certifications %}
+    <div style="margin-top: 2rem;">
+      <span class="mono-kicker">Certifications</span>
+      <div class="cert-grid">
+        {% for cert in d.certifications %}
+        <article class="card cert-card" data-toolkit-cert>
+          {% if cert.badge %}
+          <img
+            src="{{ asset_url('img/badges/' + cert.badge + '.png') }}"
+            alt="{{ cert.name }} badge"
+            width="64"
+            height="64"
+            loading="lazy"
+            class="cert-badge-img"
+          />
+          {% endif %}
+          <div>
+            <h3 style="font-size: 1rem;">{{ cert.name }}</h3>
+            <p style="font-size: 0.85rem; margin-top: 0.2rem;">{{ cert.issuer }}</p>
+            {% if cert.verify_url %}
+            <a href="{{ cert.verify_url }}" class="link-underline" style="font-size: 0.82rem; margin-top: 0.35rem;" target="_blank" rel="noopener">Verify credential &nearr;</a>
+            {% else %}
+            {# TODO: Add verification URL and credential ID for {{ cert.name }} #}
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
