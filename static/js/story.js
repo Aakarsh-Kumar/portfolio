@@ -162,11 +162,12 @@
     gsap.to('#stage-ring-outer, #stage-ring-inner', { ...st.ring, duration: 1.1, ease: 'power2.out', overwrite: 'auto' });
   };
 
-  // Gentle soft-snap helper
+  // Gentle soft-snap helper (inertia: false prevents mobile flings from skipping multiple slides)
   const softSnap = {
     snapTo: 'labelsDirectional',
-    duration: { min: 0.2, max: 0.55 },
-    delay: 0.08,
+    duration: { min: 0.22, max: 0.5 },
+    delay: 0.12,
+    inertia: false,
     ease: 'power2.out'
   };
 
@@ -265,9 +266,9 @@
           scrollTrigger: {
             trigger: '#work',
             start: 'top top',
-            end: isDesktop ? `+=${slides.length * 40}%` : `+=${slides.length * 32}%`,
+            end: isDesktop ? `+=${slides.length * 40}%` : `+=${slides.length * 75}%`,
             pin: true,
-            scrub: 0.45,
+            scrub: 0.5,
             snap: softSnap,
             onEnter: () => applySceneAtmosphere(workEl),
             onEnterBack: () => applySceneAtmosphere(workEl)

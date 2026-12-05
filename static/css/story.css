@@ -246,6 +246,16 @@ body.story-active .work-slide {
   align-content: center;
 }
 
+@media (max-width: 639px) {
+  body.story-active .work-slides-deck {
+    min-height: 70svh;
+  }
+  body.story-active .work-slide {
+    padding: 1.1rem;
+    align-content: start;
+  }
+}
+
 .work-slide-grid {
   display: grid;
   gap: 1.5rem;
