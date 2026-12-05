@@ -164,8 +164,45 @@
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.9rem;
   margin-bottom: 2rem;
+}
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  max-width: 420px;
+  margin-left: auto;
+}
+
+@media (max-width: 959px) {
+  .hero-socials {
+    margin-left: 0;
+  }
+}
+
+.hero-social-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: var(--border-ink);
+  color: var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+  transition: transform var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.hero-social-icon:hover {
+  background: var(--lime);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard);
 }
 
 .hero-meta-strip {
@@ -941,4 +978,26 @@
   gap: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.82rem;
+}
+
+.made-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.heart-icon {
+  color: #E11D48;
+  flex-shrink: 0;
+}
+
+.made-by-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--purple-deep);
 }
