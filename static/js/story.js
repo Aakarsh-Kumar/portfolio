@@ -292,19 +292,37 @@
       });
 
       if (expEl && stairs.length) {
-        ScrollTrigger.create({
-          trigger: '#experience',
-          start: 'top top',
-          end: isDesktop ? '+=130%' : '+=100%',
-          pin: true,
-          scrub: 0.35,
-          onEnter: () => applySceneAtmosphere(expEl),
-          onEnterBack: () => applySceneAtmosphere(expEl),
-          onUpdate: (self) => {
-            const idx = Math.min(stairs.length - 1, Math.floor(self.progress * stairs.length));
-            setActiveStair(idx);
-          }
-        });
+        if (isDesktop) {
+          ScrollTrigger.create({
+            trigger: '#experience',
+            start: 'top top',
+            end: '+=130%',
+            pin: true,
+            scrub: 0.35,
+            onEnter: () => applySceneAtmosphere(expEl),
+            onEnterBack: () => applySceneAtmosphere(expEl),
+            onUpdate: (self) => {
+              const idx = Math.min(stairs.length - 1, Math.floor(self.progress * stairs.length));
+              setActiveStair(idx);
+            }
+          });
+        } else {
+          ScrollTrigger.create({
+            trigger: '#experience',
+            start: 'top 65%',
+            end: 'bottom 35%',
+            onEnter: () => applySceneAtmosphere(expEl),
+            onEnterBack: () => applySceneAtmosphere(expEl)
+          });
+          stairDetails.forEach((detail, idx) => {
+            ScrollTrigger.create({
+              trigger: detail,
+              start: 'top 65%',
+              onEnter: () => setActiveStair(idx),
+              onEnterBack: () => setActiveStair(idx)
+            });
+          });
+        }
       }
 
       // 5. THE TOOLKIT — Step-by-step story animation: each layer drops in, wires into SHIPPED

@@ -7,28 +7,36 @@
     </header>
 
     {% set dated_awards = d.awards | selectattr('date', 'defined') | rejectattr('date', 'none') | selectattr('date') | sort(attribute='date') %}
+    {% set undated_awards = d.awards | selectattr('date', 'undefined') | list + d.awards | selectattr('date', 'defined') | selectattr('date', 'none') | list %}
+    {% set all_awards = (dated_awards | list) + undated_awards %}
+    {% set aw_svg_w = [260, (all_awards | length) * 72 + 28] | max %}
 
     <div class="recognition-layout">
       <div class="awards-stage">
-        <!-- Floating 3D Isometric Podium & Milestone Bar -->
-        <svg viewBox="0 0 460 175" fill="none" class="podium-iso-svg" aria-hidden="true">
-          <line x1="28" y1="145" x2="432" y2="145" stroke="#0B0B0F" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="5 5" />
-          {% set pillars = [
-            (28, 78, 52, '#FFFFFF', '#D9C2FF', "INN-ING", "2nd"),
-            (98, 78, 52, '#FFFFFF', '#D9C2FF', "Prod 101", "2nd"),
-            (168, 42, 88, '#EDFF3A', '#0B0B0F', "GeoNova", "1st"),
-            (238, 86, 44, '#52C5CF', '#0B0B0F', "Techno", "3rd"),
-            (308, 66, 64, '#9B51F5', '#7A34D6', "AWS Jam", "2nd"),
-            (378, 96, 34, '#E3F6F1', '#52C5CF', "PRISM", "Part.")
-          ] %}
-          {% for px, py, ph, topc, sidec, lbl, rank in pillars %}
-          <g class="podium-pillar" data-podium-pillar="{{ loop.index0 }}" transform="translate({{ px }}, {{ py }})">
-            <polygon points="28,0 56,14 28,28 0,14" fill="{{ topc }}" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
-            <polygon points="0,14 28,28 28,{{ ph }} 0,{{ ph - 14 }}" fill="{{ sidec }}" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
-            <polygon points="56,14 28,28 28,{{ ph }} 56,{{ ph - 14 }}" fill="#FFFFFF" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
-            <text x="28" y="-6" text-anchor="middle" fill="#0B0B0F" font-family="DM Mono, monospace" font-size="9" font-weight="500">{{ rank }}</text>
-            <text x="28" y="{{ ph + 16 }}" text-anchor="middle" fill="#4A4A55" font-family="DM Mono, monospace" font-size="8.5">{{ lbl }}</text>
-          </g>
+        <!-- Floating 3D Isometric Podium (driven dynamically by d.awards) -->
+        <svg viewBox="0 0 {{ aw_svg_w }} 175" fill="none" class="podium-iso-svg" aria-hidden="true">
+          <line x1="20" y1="145" x2="{{ aw_svg_w - 20 }}" y2="145" stroke="#0B0B0F" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="5 5" />
+          {% for a in all_awards %}
+            {% set idx = loop.index0 %}
+            {% set t_low = a.title | lower %}
+            {% if 'winner' in t_low or '1st' in t_low %}
+              {% set rank = '1st' %}{% set ph = 88 %}{% set py = 42 %}{% set topc = '#EDFF3A' %}{% set sidec = '#0B0B0F' %}
+            {% elif '2nd runner' in t_low or '3rd' in t_low %}
+              {% set rank = '3rd' %}{% set ph = 44 %}{% set py = 86 %}{% set topc = '#52C5CF' %}{% set sidec = '#0B0B0F' %}
+            {% elif '2nd' in t_low or 'runner' in t_low %}
+              {% set rank = '2nd' %}{% set ph = 64 %}{% set py = 66 %}{% set topc = '#9B51F5' %}{% set sidec = '#7A34D6' %}
+            {% else %}
+              {% set rank = 'Part.' %}{% set ph = 34 %}{% set py = 96 %}{% set topc = '#E3F6F1' %}{% set sidec = '#52C5CF' %}
+            {% endif %}
+            {% set lbl = (a.title.split('·')[-1] if '·' in a.title else a.title).strip()[:9] %}
+            {% set px = 22 + idx * 72 %}
+            <g class="podium-pillar" data-podium-pillar="{{ idx }}" transform="translate({{ px }}, {{ py }})">
+              <polygon points="28,0 56,14 28,28 0,14" fill="{{ topc }}" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="0,14 28,28 28,{{ ph }} 0,{{ ph - 14 }}" fill="{{ sidec }}" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="56,14 28,28 28,{{ ph }} 56,{{ ph - 14 }}" fill="#FFFFFF" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <text x="28" y="-6" text-anchor="middle" fill="#0B0B0F" font-family="DM Mono, monospace" font-size="9" font-weight="500">{{ rank }}</text>
+              <text x="28" y="{{ ph + 16 }}" text-anchor="middle" fill="#4A4A55" font-family="DM Mono, monospace" font-size="8.5">{{ lbl }}</text>
+            </g>
           {% endfor %}
         </svg>
 

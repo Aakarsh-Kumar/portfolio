@@ -6,31 +6,56 @@
       <p class="section-intro">{{ d.positioning.section_intros.experience }}</p>
     </header>
 
-    {# Chronological order: Niramaya 2025 -> StudAI One -> SHINE -> NIT Raipur -> Apollo Tyres -> Fidelity "Next" #}
-    {% set chrono_order = [5, 6, 4, 3, 2, 1] %}
-    {% set short_labels = ['Niramaya', 'StudAI One', 'Shine, SRM', 'NIT Raipur', 'Apollo Tyres', 'Fidelity Investments'] %}
+    {# Chronological order from data: Niramaya (order 5) -> StudAI (6) -> SHINE (4) -> NITRR (3) -> Apollo (2) -> Fidelity (1) #}
+    {% set chrono_ns = namespace(items=[]) %}
+    {% for target_order in [5, 6, 4, 3, 2, 1] %}
+      {% for exp in d.experience if exp.order == target_order %}
+        {% set chrono_ns.items = chrono_ns.items + [exp] %}
+      {% endfor %}
+    {% endfor %}
+    {# Include any newly added Sanity roles whose order is outside [1..6] #}
+    {% for exp in d.experience if exp.order not in [1, 2, 3, 4, 5, 6] %}
+      {% set chrono_ns.items = chrono_ns.items + [exp] %}
+    {% endfor %}
+
+    {% set n_exp = chrono_ns.items | length %}
+    {% set svg_w = [300, n_exp * 76 + 44] | max %}
+    {% set svg_h = [240, n_exp * 42 + 88] | max %}
 
     <div class="career-stage" id="career-stage">
-      <!-- 3D Isometric Ascending Career Staircase -->
+      <!-- 3D Isometric Ascending Career Staircase (driven dynamically by d.experience) -->
       <div class="career-stairs-wrap">
-        <svg viewBox="0 0 520 340" fill="none" class="career-stairs-svg" aria-label="Career progression staircase">
-          <!-- Ascending trajectory dashed guide -->
-          <path d="M 48 286 L 448 56" stroke="#9B51F5" stroke-width="2" stroke-dasharray="6 6" opacity="0.45" />
+        <svg viewBox="0 0 {{ svg_w }} {{ svg_h }}" fill="none" class="career-stairs-svg" aria-label="Career progression staircase">
+          {% if n_exp > 1 %}
+          <path d="M 48 {{ svg_h - 54 }} L {{ svg_w - 68 }} 54" stroke="#9B51F5" stroke-width="2" stroke-dasharray="6 6" opacity="0.45" />
+          {% endif %}
 
-          {% for idx in range(6) %}
+          {% for exp in chrono_ns.items %}
+            {% set idx = loop.index0 %}
             {% set sx = 24 + idx * 72 %}
-            {% set sy = 250 - idx * 42 %}
-            {% set is_last = (idx == 5) %}
+            {% set sy = (svg_h - 90) - idx * 42 %}
+            {% set is_last = loop.last %}
+            {% set org_lower = exp.organization | lower %}
+            {% if 'srmist' in org_lower or 'shine' in org_lower %}
+              {% set short_lbl = 'Shine, SRM' %}
+            {% elif 'nit' in org_lower or 'raipur' in org_lower %}
+              {% set short_lbl = 'NIT Raipur' %}
+            {% elif 'apollo' in org_lower %}
+              {% set short_lbl = 'Apollo Tyres' %}
+            {% elif 'fidelity' in org_lower %}
+              {% set short_lbl = 'Fidelity Investments' %}
+            {% else %}
+              {% set short_lbl = exp.organization.split(',')[0][:14] %}
+            {% endif %}
+
             <g class="iso-stair{% if idx == 0 %} is-active{% endif %}" data-stair="{{ idx }}" transform="translate({{ sx }}, {{ sy }})">
-              <!-- Top face -->
               <polygon
                 points="44,0 88,22 44,44 0,22"
-                fill="{{ '#EDFF3A' if is_last else ('#9B51F5' if idx == 4 else ('#52C5CF' if idx == 3 else '#FFFFFF')) }}"
+                fill="{{ '#EDFF3A' if is_last else ('#9B51F5' if idx == n_exp - 2 else ('#52C5CF' if idx == n_exp - 3 else '#FFFFFF')) }}"
                 stroke="#0B0B0F"
                 stroke-width="2.2"
                 stroke-linejoin="round"
               />
-              <!-- Left extruded face -->
               <polygon
                 points="0,22 44,44 44,74 0,52"
                 fill="{{ '#0B0B0F' if is_last else '#E3F6F1' }}"
@@ -38,7 +63,6 @@
                 stroke-width="2.2"
                 stroke-linejoin="round"
               />
-              <!-- Right extruded face -->
               <polygon
                 points="88,22 44,44 44,74 88,52"
                 fill="{{ '#9B51F5' if is_last else '#D9C2FF' }}"
@@ -48,23 +72,22 @@
               />
               <text
                 x="44"
-                y="{{ '21' if is_last else '25' }}"
+                y="{{ '21' if ' ' in short_lbl and (short_lbl | length) > 13 else '25' }}"
                 text-anchor="middle"
-                fill="{{ '#FFFFFF' if idx == 4 else '#0B0B0F' }}"
+                fill="{{ '#FFFFFF' if idx == n_exp - 2 else '#0B0B0F' }}"
                 font-family="DM Mono, monospace"
                 font-size="8.5"
                 font-weight="500"
-              >{% if is_last %}<tspan x="44" dy="0">Fidelity</tspan><tspan x="44" dy="10">Investments</tspan>{% else %}{{ short_labels[idx] }}{% endif %}</text>
+              >{% if ' ' in short_lbl and (short_lbl | length) > 13 %}{% set parts = short_lbl.split(' ', 1) %}<tspan x="44" dy="0">{{ parts[0] }}</tspan><tspan x="44" dy="10">{{ parts[1][:12] }}</tspan>{% else %}{{ short_lbl }}{% endif %}</text>
             </g>
           {% endfor %}
         </svg>
       </div>
 
-      <!-- Active Step Spotlight (cross-fades on scroll/click) -->
+      <!-- Active Step Spotlight -->
       <div class="stair-spotlight" id="stair-spotlight">
-        {% for target_order in chrono_order %}
+        {% for exp in chrono_ns.items %}
           {% set step_idx = loop.index0 %}
-          {% for exp in d.experience if exp.order == target_order %}
           <article class="stair-detail{% if step_idx == 0 %} is-active{% endif %}{% if exp.status == 'current' %} stair-detail--next{% endif %}" data-stair-detail="{{ step_idx }}">
             <div class="journey-marker">
               <span class="journey-step-num">0{{ step_idx + 1 }}</span>
@@ -79,7 +102,6 @@
             <p class="journey-role">{{ exp.role }}</p>
             <p style="font-size: 1rem;">{{ exp.summary }}</p>
           </article>
-          {% endfor %}
         {% endfor %}
       </div>
     </div>
