@@ -1,0 +1,9 @@
+sanity/
+venv/
+.venv/
+.env
+templates/index.old.html
+AGENT_BRIEF.md
+REDESIGN_NOTES.md
+STORY_NOTES.md
+SANITY_SETUP.md

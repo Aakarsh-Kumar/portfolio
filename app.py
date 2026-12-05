@@ -1,5 +1,7 @@
 from flask import Flask, jsonify, render_template, request, url_for
 import json
+import time
+import urllib.parse
 import yagmail
 import requests
 from dotenv import load_dotenv
@@ -14,6 +16,13 @@ RECAPTCHA_SECRET_KEY = os.getenv("RECAPTCHA_SECRET_KEY")
 GMAIL_ID_SENDER = os.getenv("GMAIL_ID_SENDER")
 GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD")
 GMAIL_ID_RECIEVER = os.getenv("GMAIL_ID_RECIEVER")
+
+SANITY_PROJECT_ID = os.getenv("SANITY_PROJECT_ID")
+SANITY_DATASET = os.getenv("SANITY_DATASET", "production")
+SANITY_API_VERSION = os.getenv("SANITY_API_VERSION", "2024-01-01")
+SANITY_API_TOKEN = os.getenv("SANITY_API_TOKEN")
+SANITY_CACHE_TTL = int(os.getenv("SANITY_CACHE_TTL", "60"))
+SANITY_WEBHOOK_SECRET = os.getenv("SANITY_WEBHOOK_SECRET")
 
 _PRIVATE_MARKER = object()
 
@@ -41,19 +50,62 @@ def _sanitize_public_data(node):
 
 
 _DATA_PATH = os.path.join(app.root_path, 'data', 'portfolio.json')
-_DATA_CACHE = {'mtime': None, 'data': None}
+_DATA_CACHE = {'mtime': None, 'fetched_at': 0.0, 'data': None, 'source': 'json'}
+
+_SANITY_QUERY = (
+    '*[_type == "portfolio"][0]{'
+    'meta, identity, positioning, links, projects, experience, skills, '
+    'certifications[]{name, issuer, badge, "badge_url": badgeImage.asset->url, verify_url, credential_id}, '
+    'awards, community, interests, contact, technical'
+    '}'
+)
+
+
+def _fetch_from_sanity():
+    if not SANITY_PROJECT_ID:
+        return None
+    encoded_q = urllib.parse.quote(_SANITY_QUERY, safe='')
+    url = f"https://{SANITY_PROJECT_ID}.apicdn.sanity.io/v{SANITY_API_VERSION}/data/query/{SANITY_DATASET}?query={encoded_q}"
+    headers = {"Authorization": f"Bearer {SANITY_API_TOKEN}"} if SANITY_API_TOKEN else {}
+    resp = requests.get(url, headers=headers, timeout=4)
+    resp.raise_for_status()
+    doc = resp.json().get("result")
+    if not isinstance(doc, dict) or not doc.get("identity"):
+        return None
+    for cert in doc.get("certifications") or []:
+        if isinstance(cert, dict) and cert.get("badge_url"):
+            cert["badge"] = cert["badge_url"]
+        if isinstance(cert, dict):
+            cert.pop("badge_url", None)
+    return doc
 
 
 def _get_portfolio_data():
+    now = time.monotonic()
+    if SANITY_PROJECT_ID:
+        if _DATA_CACHE['data'] is not None and (now - _DATA_CACHE['fetched_at']) < SANITY_CACHE_TTL:
+            return _DATA_CACHE['data']
+        try:
+            sanity_doc = _fetch_from_sanity()
+            if sanity_doc is not None:
+                _DATA_CACHE['data'] = _sanitize_public_data(sanity_doc)
+                _DATA_CACHE['fetched_at'] = now
+                _DATA_CACHE['source'] = 'sanity'
+                return _DATA_CACHE['data']
+        except Exception:
+            if _DATA_CACHE['data'] is not None and _DATA_CACHE['source'] == 'sanity':
+                return _DATA_CACHE['data']
+
     try:
         mtime = os.path.getmtime(_DATA_PATH)
     except OSError:
         mtime = None
-    if _DATA_CACHE['data'] is None or _DATA_CACHE['mtime'] != mtime:
+    if _DATA_CACHE['data'] is None or _DATA_CACHE['source'] != 'json' or _DATA_CACHE['mtime'] != mtime:
         with open(_DATA_PATH, 'r', encoding='utf-8') as f:
             raw = json.load(f)
         _DATA_CACHE['data'] = _sanitize_public_data(raw)
         _DATA_CACHE['mtime'] = mtime
+        _DATA_CACHE['source'] = 'json'
     return _DATA_CACHE['data']
 
 
@@ -83,6 +135,17 @@ def portfolioDetails():
 @app.route('/api/portfolio', methods=["GET"])
 def api_portfolio():
     return jsonify(_get_portfolio_data()), 200
+
+
+@app.route('/api/sanity-webhook', methods=["POST"])
+def sanity_webhook():
+    if SANITY_WEBHOOK_SECRET:
+        token = request.headers.get("X-Sanity-Secret") or request.args.get("secret")
+        if token != SANITY_WEBHOOK_SECRET:
+            return jsonify({"ok": False, "error": "Unauthorized"}), 401
+    _DATA_CACHE['data'] = None
+    _DATA_CACHE['fetched_at'] = 0.0
+    return jsonify({"ok": True, "reloaded": True}), 200
 
 
 @app.route('/api/contact', methods=["POST"])

@@ -46,7 +46,7 @@
         <article class="card cert-card" data-toolkit-cert>
           {% if cert.badge %}
           <img
-            src="{{ asset_url('img/badges/' + cert.badge + '.png') }}"
+            src="{{ cert.badge if cert.badge.startswith('http') else asset_url('img/badges/' + cert.badge + '.png') }}"
             alt="{{ cert.name }} badge"
             width="64"
             height="64"
