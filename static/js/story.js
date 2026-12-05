@@ -206,8 +206,8 @@
         y: -12,
         scrollTrigger: {
           trigger: '#hero',
-          start: 'top top',
-          end: '+=180',
+          start: 'top 60px',
+          end: '+=160',
           scrub: true
         }
       });

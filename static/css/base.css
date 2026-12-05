@@ -94,7 +94,7 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2.05rem, 6.2vw, 5.5rem);
+  font-size: clamp(2.05rem, 5.2vw, 4.35rem);
 }
 
 h2 {

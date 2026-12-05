@@ -98,7 +98,7 @@ body.story-active .contact-finale .container {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 1.5rem;
+  margin-top: 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   letter-spacing: 0.1em;
@@ -206,6 +206,7 @@ body.story-active .chapter-rail {
 /* Scene Layout in Story Mode */
 body.story-active .hero {
   min-height: calc(100svh - var(--nav-height));
+  padding-block: clamp(1rem, 2.5svh, 2rem) clamp(1.25rem, 3svh, 2.25rem);
   display: grid;
   align-items: center;
 }
