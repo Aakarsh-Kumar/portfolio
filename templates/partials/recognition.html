@@ -8,8 +8,7 @@
     </header>
 
     {# Chronological order: Dec 2024 -> Mar 2025 -> Apr 2025 -> Jan 2026 -> Oct 2026 -> Samsung PRISM (Participation) #}
-    {% set dated_awards = d.awards | rejectattr('date', 'none') | sort(attribute='date') %}
-    {% set undated_awards = d.awards | selectattr('date', 'none') %}
+    {% set dated_awards = d.awards | selectattr('date', 'defined') | rejectattr('date', 'none') | selectattr('date') | sort(attribute='date') %}
 
     <div class="recognition-layout">
       <div class="award-list">
@@ -22,7 +21,7 @@
           <span class="chip chip-lime">{{ a.label }}</span>
         </article>
         {% endfor %}
-        {% for a in undated_awards %}
+        {% for a in d.awards if not a.date %}
         <article class="award-row" data-award-row>
           <div>
             <h3 style="font-size: 1.05rem;">{{ a.title }}</h3>
