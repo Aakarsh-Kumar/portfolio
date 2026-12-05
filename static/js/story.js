@@ -2,22 +2,10 @@
   'use strict';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const toggleBtn = document.getElementById('story-mode-toggle');
   const header = document.getElementById('site-header');
   const railDots = Array.from(document.querySelectorAll('[data-rail]'));
 
-  let simpleMode = false;
-  try {
-    simpleMode = sessionStorage.getItem('ak_simple_mode') === '1';
-  } catch (_) {}
-
-  const updateToggleUI = (isSimple) => {
-    if (!toggleBtn) return;
-    toggleBtn.setAttribute('aria-pressed', String(isSimple));
-    toggleBtn.textContent = isSimple ? 'Story mode' : 'Simple view';
-  };
-
-  const enableSimpleFallback = () => {
+  const enableReducedFallback = () => {
     document.body.classList.remove('story-active');
     document.body.classList.add('is-simple-mode');
     document.body.style.backgroundColor = '';
@@ -30,37 +18,20 @@
         { clearProps: 'all' }
       );
     }
-    updateToggleUI(true);
   };
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      const nextSimple = !document.body.classList.contains('is-simple-mode');
-      try {
-        sessionStorage.setItem('ak_simple_mode', nextSimple ? '1' : '0');
-      } catch (_) {}
-      if (nextSimple) {
-        enableSimpleFallback();
-      } else {
-        window.location.reload();
-      }
-    });
-  }
-
-  // Fallback if reduced motion, user chose simple view, or GSAP failed to load
+  // Fallback if reduced motion or GSAP failed to load
   if (
     reducedMotion ||
-    simpleMode ||
     typeof gsap === 'undefined' ||
     typeof ScrollTrigger === 'undefined'
   ) {
-    enableSimpleFallback();
+    enableReducedFallback();
     return;
   }
 
   document.body.classList.add('story-active');
   document.body.classList.remove('is-simple-mode');
-  updateToggleUI(false);
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -314,20 +285,17 @@
           scrollTrigger: {
             trigger: '#experience',
             start: 'top top',
-            end: () => `+=${Math.max(420, getDist() * (isDesktop ? 0.6 : 0.52))}`,
+            end: () => `+=${Math.max(550, getDist() * (isDesktop ? 0.85 : 0.75))}`,
             pin: true,
             scrub: 0.45,
             invalidateOnRefresh: true,
-            snap: softSnap,
             onEnter: () => applySceneAtmosphere(expEl),
             onEnterBack: () => applySceneAtmosphere(expEl)
           }
         });
         expTl
-          .addLabel('expStart')
           .to('#journey-rail-fill', { scaleX: 1, ease: 'none', duration: 1 }, 0)
-          .to(journeyTrack, { x: () => -getDist(), ease: 'none', duration: 1 }, 0)
-          .addLabel('expEnd');
+          .to(journeyTrack, { x: () => -getDist(), ease: 'none', duration: 1 }, 0);
       }
 
       // 5. THE TOOLKIT — pinned on desktop, progressive reveal on mobile
@@ -421,19 +389,15 @@
           scrollTrigger: {
             trigger: '#interests',
             start: 'top top',
-            end: () => `+=${Math.max(380, getIntDist() * 0.6)}`,
+            end: () => `+=${Math.max(450, getIntDist() * 0.8)}`,
             pin: true,
             scrub: 0.45,
             invalidateOnRefresh: true,
-            snap: softSnap,
             onEnter: () => applySceneAtmosphere(intEl),
             onEnterBack: () => applySceneAtmosphere(intEl)
           }
         });
-        intTl
-          .addLabel('intStart')
-          .to(intTrack, { x: () => -getIntDist(), ease: 'none', duration: 1 })
-          .addLabel('intEnd');
+        intTl.to(intTrack, { x: () => -getIntDist(), ease: 'none', duration: 1 });
       }
 
       // 8. LET'S TALK (Contact finale - unpinned, created last)

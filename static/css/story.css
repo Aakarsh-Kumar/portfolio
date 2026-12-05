@@ -3,12 +3,6 @@
    Progressive enhancement on top of semantic sections.
    =========================== */
 
-@media (max-width: 520px) {
-  .story-mode-btn {
-    display: none;
-  }
-}
-
 .skip-contact-link {
   left: 13rem;
 }

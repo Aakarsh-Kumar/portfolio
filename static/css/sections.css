@@ -20,8 +20,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.28;
-  filter: grayscale(40%) contrast(1.06);
+  opacity: 0.45;
+  filter: grayscale(15%) contrast(1.08);
   mix-blend-mode: multiply;
 }
 
@@ -29,7 +29,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(239, 251, 248, 0.15) 0%, rgba(239, 251, 248, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(239, 251, 248, 0.08) 0%, rgba(239, 251, 248, 0.55) 100%);
 }
 
 .hero-sbg-row {
