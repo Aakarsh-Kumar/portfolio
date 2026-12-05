@@ -283,63 +283,122 @@ body.story-active .work-slide {
   border-bottom: 1px solid var(--line);
 }
 
-/* Experience: Chronological Horizontal Journey */
-.journey-stage {
-  position: relative;
-  overflow: hidden;
-  padding-top: 1.5rem;
-  padding-bottom: 12px;
-}
-
-body.story-active .journey-stage,
-body.story-active .interests-viewport {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  padding-inline: max(1.25rem, calc((100vw - var(--container)) / 2));
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
-}
-
-.journey-rail {
-  height: 4px;
-  background: rgba(11, 11, 15, 0.14);
-  border-radius: 4px;
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-}
-
-.journey-rail-fill {
-  height: 100%;
-  width: 100%;
-  background: var(--purple);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-.journey-track {
+/* Experience: 3D Isometric Career Staircase */
+.career-stage {
   display: grid;
-  gap: 1.15rem;
+  gap: 2rem;
+  align-items: center;
 }
 
-body.story-active .journey-track {
+@media (min-width: 900px) {
+  .career-stage {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+  }
+}
+
+.career-stairs-wrap {
+  padding: 0;
+}
+
+.career-stairs-svg {
+  width: 100%;
+  height: auto;
+}
+
+.iso-stair {
+  cursor: pointer;
+  transition: opacity 240ms var(--ease-out), filter 240ms var(--ease-out);
+}
+
+body.story-active .iso-stair {
+  opacity: 0.42;
+}
+
+body.story-active .iso-stair.is-active,
+body.story-active .iso-stair.is-climbed {
+  opacity: 1;
+}
+
+.stair-spotlight {
+  position: relative;
+  border-top: 2px solid var(--ink);
+  padding-top: 1.25rem;
+}
+
+body.story-active .stair-spotlight {
+  min-height: 220px;
+}
+
+body.story-active .stair-detail {
+  display: none;
+}
+
+body.story-active .stair-detail.is-active {
+  display: block;
+  animation: stair-fade 260ms var(--ease-out);
+}
+
+@keyframes stair-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stair-detail {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+body.story-active .stair-detail {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.journey-marker {
   display: flex;
-  gap: 1.35rem;
-  width: max-content;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-body.story-active .journey-card {
-  width: min(82vw, 410px);
-  flex-shrink: 0;
+.journey-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
-.journey-card--next {
-  background: var(--bg-alt);
+.journey-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.journey-role {
+  font-weight: 600;
+  color: var(--purple-deep);
+  margin-top: 0.25rem;
+  margin-bottom: 0.65rem;
 }
 
 /* Interests: Horizontal Swipe Track */
 .interests-viewport {
   overflow: hidden;
   padding-bottom: 12px;
+}
+
+body.story-active .interests-viewport {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-inline: max(1.25rem, calc((100vw - var(--container)) / 2));
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
 }
 
 .interests-track {
@@ -353,8 +412,8 @@ body.story-active .interests-track {
   width: max-content;
 }
 
-body.story-active .interest-slide-card {
-  width: min(80vw, 360px);
+body.story-active .interest-instrument {
+  width: min(80vw, 350px);
   flex-shrink: 0;
 }
 

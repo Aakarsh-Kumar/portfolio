@@ -1,8 +1,7 @@
 <section class="section scene scene-work" id="work" data-scene="work" data-chapter="03" data-chapter-label="What I build" data-bg="#E2F7F9">
-  <span class="section-bg-num" data-parallax-num aria-hidden="true">03</span>
   <div class="container scene-inner">
     <header class="section-header work-chapter-head" data-reveal>
-      <span class="mono-kicker">Chapter 03 / What I build</span>
+      <span class="mono-kicker">02 / Selected Work</span>
       <h2>{{ d.positioning.section_headlines.work }}</h2>
     </header>
 
@@ -63,14 +62,26 @@
             {% endif %}
           </div>
 
+          <!-- Domain-Specific Live Architecture Blueprint -->
           <div class="project-visual vis-{{ 'connextaa' if p.id == 'connextaa' else ('halo' if p.id == 'halo' else ('prism' if p.id == 'prism-live-rag' else 'hydro')) }}" aria-hidden="true">
             {% if p.id == 'connextaa' %}
-            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-block: auto;">
+            <svg viewBox="0 0 320 200" fill="none" class="blueprint-svg">
+              <circle cx="160" cy="100" r="76" stroke="#0B0B0F" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="160" cy="100" r="44" stroke="#9B51F5" stroke-opacity="0.35" stroke-width="1.5" />
+              <path d="M 86 78 Q 160 32 234 86" stroke="#9B51F5" stroke-width="2" stroke-dasharray="5 5" class="iso-pipe" />
+              <path d="M 86 78 Q 140 155 212 142" stroke="#52C5CF" stroke-width="2" stroke-dasharray="5 5" class="iso-pipe" />
+              <circle cx="160" cy="100" r="8" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2" />
+            </svg>
+            <div class="blueprint-overlay">
               {% for c in p.visual_chips %}
               <span class="map-pin{% if loop.first %} map-pin--pulse{% endif %}">{{ c }}</span>
               {% endfor %}
             </div>
             {% elif p.id == 'halo' %}
+            <svg viewBox="0 0 320 150" fill="none" class="blueprint-svg">
+              <path d="M 55 75 L 160 40 L 265 75" stroke="#9B51F5" stroke-width="2" stroke-dasharray="5 5" class="iso-pipe" />
+              <path d="M 55 75 L 160 110 L 265 75" stroke="#52C5CF" stroke-width="2" stroke-dasharray="5 5" class="iso-pipe" />
+            </svg>
             <div class="halo-nodes">
               {% for node in p.visual_nodes %}
                 <span class="halo-node{% if node == 'RL' %} halo-node--rl{% endif %}">{{ node }}</span>
@@ -84,6 +95,9 @@
               {% endfor %}
             </div>
             {% else %}
+            <svg viewBox="0 0 320 90" fill="none" class="hydro-wave-svg">
+              <path d="M0 45 Q 30 20, 60 45 T 120 45 T 180 45 T 240 45 T 300 45 L 320 45" stroke="#52C5CF" stroke-width="2.5" stroke-linecap="round" class="iso-pipe" />
+            </svg>
             <div class="hydro-rings">
               <span class="hydro-ring"></span>
               <span class="hydro-ring"></span>

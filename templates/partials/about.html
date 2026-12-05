@@ -1,8 +1,7 @@
 <section class="section scene" id="about" data-scene="about" data-chapter="02" data-chapter-label="Who I am" data-bg="#FFFFFF">
-  <span class="section-bg-num" data-parallax-num aria-hidden="true">02</span>
   <div class="container scene-inner">
     <header class="section-header" data-reveal>
-      <span class="mono-kicker">Chapter 02 / Who I am</span>
+      <span class="mono-kicker">01 / About</span>
       <h2>{{ d.positioning.section_headlines.about }}</h2>
     </header>
 
@@ -11,35 +10,52 @@
         {% for para in d.positioning.bio_long %}
         <p class="story-step" data-about-line>{{ para }}</p>
         {% endfor %}
-      </div>
 
-      <aside class="about-aside">
-        <div class="card edu-card story-step" data-about-edu>
-          <span class="mono-kicker">Education</span>
-          <h3 style="margin-top: 0.5rem;">{{ d.identity.education.degree }}</h3>
-          <p style="margin-top: 0.35rem;">{{ d.identity.education.institution }}</p>
+        <div class="about-edu-inline story-step" data-about-edu>
+          <span class="mono-kicker">{{ d.identity.education.degree }} &middot; {{ d.identity.education.institution }}</span>
           <div class="edu-meta">
             <span class="chip chip-lime">{{ d.identity.education.start_year }} &ndash; {{ d.identity.education.end_year }}</span>
             <span class="chip chip-purple">CGPA {{ d.identity.education.cgpa }} / {{ d.identity.education.cgpa_scale }}</span>
             <span class="chip">{{ d.identity.location.city }}, {{ d.identity.location.country }}</span>
           </div>
         </div>
+      </div>
 
-        <div class="card story-step" data-about-edu>
-          <span class="mono-kicker">Currently</span>
-          <p style="margin-top: 0.5rem; color: var(--ink); font-weight: 500;">{{ d.identity.availability }}</p>
+      <!-- Bespoke Engineering Loop Visual -->
+      <aside class="about-loop-panel" data-about-edu>
+        <svg viewBox="0 0 360 220" fill="none" class="about-loop-svg" aria-hidden="true">
+          <path class="loop-arc" d="M 62 72 C 120 18, 240 18, 298 72" stroke="#9B51F5" stroke-width="2.5" stroke-dasharray="6 6" />
+          <path class="loop-arc" d="M 298 112 C 250 188, 110 188, 62 112" stroke="#52C5CF" stroke-width="2.5" stroke-dasharray="6 6" />
+          <g transform="translate(18, 62)">
+            <rect width="88" height="42" rx="10" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2" />
+            <text x="44" y="25" text-anchor="middle" fill="#0B0B0F" font-family="DM Mono, monospace" font-size="11" font-weight="500">01 UNDERSTAND</text>
+          </g>
+          <g transform="translate(136, 18)">
+            <rect width="88" height="42" rx="10" fill="#FFFFFF" stroke="#0B0B0F" stroke-width="2" />
+            <text x="44" y="25" text-anchor="middle" fill="#0B0B0F" font-family="DM Mono, monospace" font-size="11" font-weight="500">02 DESIGN</text>
+          </g>
+          <g transform="translate(254, 62)">
+            <rect width="88" height="42" rx="10" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2" />
+            <text x="44" y="25" text-anchor="middle" fill="#FFFFFF" font-family="DM Mono, monospace" font-size="11" font-weight="500">03 SHIP</text>
+          </g>
+          <g transform="translate(136, 152)">
+            <rect width="88" height="42" rx="10" fill="#0B0B0F" stroke="#0B0B0F" stroke-width="2" />
+            <text x="44" y="25" text-anchor="middle" fill="#EDFF3A" font-family="DM Mono, monospace" font-size="11" font-weight="500">ITERATE</text>
+          </g>
+        </svg>
+
+        <div class="loop-steps">
+          {% for pr in d.positioning.principles %}
+          <div class="loop-step" data-about-principle>
+            <span class="principle-num">{{ pr.n }}</span>
+            <div>
+              <h3 style="font-size: 1rem;">{{ pr.title }}</h3>
+              <p style="font-size: 0.88rem; margin-top: 0.15rem;">{{ pr.text }}</p>
+            </div>
+          </div>
+          {% endfor %}
         </div>
       </aside>
-    </div>
-
-    <div class="principles-grid">
-      {% for pr in d.positioning.principles %}
-      <article class="card principle-card story-step" data-about-principle>
-        <span class="principle-num">{{ pr.n }}</span>
-        <h3>{{ pr.title }}</h3>
-        <p>{{ pr.text }}</p>
-      </article>
-      {% endfor %}
     </div>
   </div>
 </section>

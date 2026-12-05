@@ -1,70 +1,162 @@
 <section class="section scene" id="toolkit" data-scene="toolkit" data-chapter="05" data-chapter-label="The toolkit" data-bg="#FFFFFF">
-  <span class="section-bg-num" data-parallax-num aria-hidden="true">05</span>
   <div class="container scene-inner">
     <header class="section-header" data-reveal>
-      <span class="mono-kicker">Chapter 05 / The toolkit</span>
+      <span class="mono-kicker">04 / Toolkit</span>
       <h2>{{ d.positioning.section_headlines.toolkit }}</h2>
       <p class="section-intro">{{ d.positioning.section_intros.toolkit }}</p>
     </header>
 
-    {% set groups = [
-      ('Application Engineering', d.skills.application_engineering),
-      ('Data & Persistence', d.skills.data_and_persistence),
-      ('Cloud & Delivery', d.skills.cloud_and_delivery),
-      ('AI & Intelligent Systems', d.skills.ai_and_intelligent_systems)
+    {% set layers = [
+      ('app', '01 / Interface & API', d.skills.application_engineering['items'][:8]),
+      ('data', '02 / Data & Cache', d.skills.data_and_persistence['items'][:6]),
+      ('ai', '03 / AI & Retrieval', d.skills.ai_and_intelligent_systems['items'][:6]),
+      ('cloud', '04 / Cloud & Ship', d.skills.cloud_and_delivery['items'][:7])
     ] %}
 
-    <div class="toolkit-grid">
-      {% for title, group in groups %}
-      <article class="card" data-toolkit-group>
-        <h3>{{ title }}</h3>
-        <p style="margin-top: 0.35rem; margin-bottom: 0.85rem;">{{ group.description }}</p>
-        <div class="chip-row">
-          {% for item in group['items'] %}
-          <span class="chip">{{ item }}</span>
-          {% endfor %}
+    <div class="stack-arch" id="stack-arch">
+      <!-- Crisp 3D Isometric Pipeline Diagram (no warped text) -->
+      <div class="stack-iso-diagram" aria-hidden="true">
+        <svg viewBox="0 0 460 320" fill="none" class="stack-iso-svg">
+          <!-- Isometric Connection Pipes (drawn step-by-step on scroll) -->
+          <path class="iso-pipe" d="M 110 78 L 195 126" stroke="#9B51F5" stroke-width="3" stroke-dasharray="6 6" />
+          <path class="iso-pipe-draw" data-iso-pipe="app" d="M 110 78 L 195 126" stroke="#9B51F5" stroke-width="3.5" stroke-linecap="round" />
+
+          <path class="iso-pipe" d="M 350 78 L 265 126" stroke="#52C5CF" stroke-width="3" stroke-dasharray="6 6" />
+          <path class="iso-pipe-draw" data-iso-pipe="data" d="M 350 78 L 265 126" stroke="#52C5CF" stroke-width="3.5" stroke-linecap="round" />
+
+          <path class="iso-pipe" d="M 110 232 L 195 184" stroke="#7A34D6" stroke-width="3" stroke-dasharray="6 6" />
+          <path class="iso-pipe-draw" data-iso-pipe="ai" d="M 110 232 L 195 184" stroke="#7A34D6" stroke-width="3.5" stroke-linecap="round" />
+
+          <path class="iso-pipe" d="M 350 232 L 265 184" stroke="#0B0B0F" stroke-width="3" stroke-dasharray="6 6" />
+          <path class="iso-pipe-draw" data-iso-pipe="cloud" d="M 350 232 L 265 184" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- Node 1: Interface & API (Top-Left) -->
+          <g class="iso-cube" data-iso-cube="app" transform="translate(55, 28)">
+            <polygon points="55,0 110,28 55,56 0,28" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="0,28 55,56 55,92 0,64" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="110,28 55,56 55,92 110,64" fill="#7A34D6" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <text x="55" y="33" text-anchor="middle" fill="#0B0B0F" font-family="DM Mono, monospace" font-weight="500" font-size="11">UI &amp; API</text>
+          </g>
+
+          <!-- Node 2: Data & Cache (Top-Right) -->
+          <g class="iso-cube" data-iso-cube="data" transform="translate(295, 28)">
+            <polygon points="55,0 110,28 55,56 0,28" fill="#52C5CF" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="0,28 55,56 55,92 0,64" fill="#FFFFFF" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="110,28 55,56 55,92 110,64" fill="#E2F7F9" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <text x="55" y="33" text-anchor="middle" fill="#0B0B0F" font-family="DM Mono, monospace" font-weight="500" font-size="11">DATA</text>
+          </g>
+
+          <!-- Node 3: AI & Retrieval (Bottom-Left) -->
+          <g class="iso-cube" data-iso-cube="ai" transform="translate(55, 196)">
+            <polygon points="55,0 110,28 55,56 0,28" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="0,28 55,56 55,92 0,64" fill="#F4EEFF" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="110,28 55,56 55,92 110,64" fill="#D9C2FF" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <text x="55" y="33" text-anchor="middle" fill="#FFFFFF" font-family="DM Mono, monospace" font-weight="500" font-size="11">AI / RAG</text>
+          </g>
+
+          <!-- Node 4: Cloud & Ship (Bottom-Right) -->
+          <g class="iso-cube" data-iso-cube="cloud" transform="translate(295, 196)">
+            <polygon points="55,0 110,28 55,56 0,28" fill="#0B0B0F" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="0,28 55,56 55,92 0,64" fill="#52C5CF" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="110,28 55,56 55,92 110,64" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+            <text x="55" y="33" text-anchor="middle" fill="#EDFF3A" font-family="DM Mono, monospace" font-weight="500" font-size="11">CLOUD</text>
+          </g>
+
+          <!-- Center Hub: Complete Shipped Software -->
+          <g class="iso-cube iso-cube--center" data-puzzle-core transform="translate(165, 102)">
+            <polygon points="65,0 130,34 65,68 0,34" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="0,34 65,68 65,112 0,78" fill="#0B0B0F" stroke="#0B0B0F" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="130,34 65,68 65,112 130,78" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2.5" stroke-linejoin="round" />
+            <text x="65" y="39" text-anchor="middle" fill="#0B0B0F" font-family="Poppins, sans-serif" font-weight="800" font-size="11">SHIPPED</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Crisp, flat, readable tech layers -->
+      <div class="stack-layers">
+        {% for key, label, items in layers %}
+        <div class="stack-layer-row stack-layer-row--{{ key }}" data-iso-layer="{{ key }}">
+          <span class="mono-kicker">{{ label }}</span>
+          <div class="chip-row" style="margin-top: 0.45rem;">
+            {% for tech in items %}
+            <span class="chip" data-iso-node>{{ tech }}</span>
+            {% endfor %}
+          </div>
         </div>
-      </article>
-      {% endfor %}
+        {% endfor %}
+      </div>
     </div>
 
-    <div class="logo-strip" data-toolkit-strip aria-label="Core stack">
-      <span class="mono-kicker" style="margin-right: 0.5rem;">Core Stack:</span>
-      {% for logo in d.skills.banner_logo_strip %}
-      <span class="chip chip-purple">{{ logo }}</span>
-      {% endfor %}
+    <div class="logo-strip" data-toolkit-strip aria-label="Core stack and IoT">
+      <span class="mono-kicker" style="margin-right: 0.5rem;">Also in stack:</span>
       {% for iot_item in d.skills.iot['items'] %}
       <span class="chip chip-teal">{{ iot_item }}</span>
+      {% endfor %}
+      {% for other_item in d.skills.other %}
+      <span class="chip chip-purple">{{ other_item }}</span>
       {% endfor %}
     </div>
 
     {% if d.certifications %}
-    <div style="margin-top: 2rem;">
-      <span class="mono-kicker">Certifications</span>
-      <div class="cert-grid">
-        {% for cert in d.certifications %}
-        <article class="card cert-card" data-toolkit-cert>
-          {% if cert.badge %}
-          <img
-            src="{{ cert.badge if cert.badge.startswith('http') else asset_url('img/badges/' + cert.badge + '.png') }}"
-            alt="{{ cert.name }} badge"
-            width="64"
-            height="64"
-            loading="lazy"
-            class="cert-badge-img"
-          />
-          {% endif %}
-          <div>
-            <h3 style="font-size: 1rem;">{{ cert.name }}</h3>
-            <p style="font-size: 0.85rem; margin-top: 0.2rem;">{{ cert.issuer }}</p>
-            {% if cert.verify_url %}
-            <a href="{{ cert.verify_url }}" class="link-underline" style="font-size: 0.82rem; margin-top: 0.35rem;" target="_blank" rel="noopener">Verify credential &nearr;</a>
+    <div class="cert-stage" id="cert-stage">
+      <div class="cert-arch">
+        <!-- Credential Badges & Verification Links -->
+        <div class="cert-grid">
+          {% for cert in d.certifications %}
+          <article class="cert-item" data-toolkit-cert>
+            {% if cert.badge %}
+            <img
+              src="{{ cert.badge if cert.badge.startswith('http') else asset_url('img/badges/' + cert.badge + '.png') }}"
+              alt="{{ cert.name }} badge"
+              width="52"
+              height="52"
+              loading="lazy"
+              class="cert-badge-img"
+            />
             {% else %}
-            {# TODO: Add verification URL and credential ID for {{ cert.name }} #}
+            <div class="cert-badge-mono" aria-hidden="true">DB</div>
             {% endif %}
-          </div>
-        </article>
-        {% endfor %}
+            <div>
+              <h3 style="font-size: 0.94rem;">{{ cert.name }}</h3>
+              <p style="font-size: 0.8rem; margin-top: 0.1rem;">{{ cert.issuer }}</p>
+              {% if cert.verify_url %}
+              <a href="{{ cert.verify_url }}" class="link-underline" style="font-size: 0.78rem; margin-top: 0.25rem;" target="_blank" rel="noopener">Verify &nearr;</a>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <!-- 3D Isometric Certification Progression Stack (floats directly on canvas) -->
+        <div class="cert-iso-wrap" aria-hidden="true">
+          <svg viewBox="0 0 420 260" fill="none" class="cert-iso-svg">
+            <path class="iso-pipe" d="M 210 228 L 210 42" stroke="#9B51F5" stroke-width="2.5" stroke-dasharray="6 6" />
+
+            <!-- Tier 1: Foundations (Bottom 3D Slab) -->
+            <g class="cert-tier" data-cert-tier="foundation" transform="translate(55, 168)">
+              <polygon points="155,0 310,36 155,72 0,36" fill="#E3F6F1" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="0,36 155,72 155,92 0,56" fill="#52C5CF" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="310,36 155,72 155,92 310,56" fill="#0B0B0F" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <text x="155" y="40" text-anchor="middle" fill="#0B0B0F" font-family="DM Mono, monospace" font-size="10" font-weight="500">FOUNDATIONS · CLOUD · GIT · DBMS</text>
+            </g>
+
+            <!-- Tier 2: AI Practitioner (Middle 3D Slab) -->
+            <g class="cert-tier" data-cert-tier="practitioner" transform="translate(88, 108)">
+              <polygon points="122,0 244,30 122,60 0,30" fill="#F4EEFF" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="0,30 122,60 122,78 0,48" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="244,30 122,60 122,78 244,48" fill="#7A34D6" stroke="#0B0B0F" stroke-width="2" stroke-linejoin="round" />
+              <text x="122" y="34" text-anchor="middle" fill="#0B0B0F" font-family="DM Mono, monospace" font-size="10" font-weight="500">APPLIED AI PRACTITIONER</text>
+            </g>
+
+            <!-- Tier 3: Associate Architecture & ML (Top 3D Summit) -->
+            <g class="cert-tier" data-cert-tier="associate" transform="translate(115, 42)">
+              <polygon points="95,0 190,26 95,52 0,26" fill="#EDFF3A" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="0,26 95,52 95,72 0,46" fill="#0B0B0F" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="190,26 95,52 95,72 190,46" fill="#9B51F5" stroke="#0B0B0F" stroke-width="2.2" stroke-linejoin="round" />
+              <text x="95" y="30" text-anchor="middle" fill="#0B0B0F" font-family="Poppins, sans-serif" font-size="10" font-weight="800">SOLUTIONS + ML ASSOCIATE</text>
+            </g>
+          </svg>
+        </div>
       </div>
     </div>
     {% endif %}

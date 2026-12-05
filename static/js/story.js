@@ -272,54 +272,74 @@
         workTl.addLabel('workEnd');
       }
 
-      // 4. THE JOURNEY (Experience) chronological horizontal timeline
+      // 4. THE JOURNEY (Experience) — 3D Isometric Career Staircase climb
       const expEl = document.getElementById('experience');
-      const journeyStage = document.getElementById('journey-stage');
-      const journeyTrack = document.getElementById('journey-track');
-      if (journeyStage && journeyTrack) {
-        const getDist = () => {
-          const pad = parseFloat(getComputedStyle(journeyStage).paddingLeft) || 0;
-          return Math.max(0, journeyTrack.scrollWidth - (journeyStage.clientWidth - pad * 2));
-        };
-        const expTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '#experience',
-            start: 'top top',
-            end: () => `+=${Math.max(550, getDist() * (isDesktop ? 0.85 : 0.75))}`,
-            pin: true,
-            scrub: 0.45,
-            invalidateOnRefresh: true,
-            onEnter: () => applySceneAtmosphere(expEl),
-            onEnterBack: () => applySceneAtmosphere(expEl)
+      const stairs = Array.from(document.querySelectorAll('[data-stair]'));
+      const stairDetails = Array.from(document.querySelectorAll('[data-stair-detail]'));
+
+      const setActiveStair = (idx) => {
+        stairs.forEach((s, i) => {
+          s.classList.toggle('is-active', i === idx);
+          s.classList.toggle('is-climbed', i <= idx);
+        });
+        stairDetails.forEach((d, i) => {
+          d.classList.toggle('is-active', i === idx);
+        });
+      };
+
+      stairs.forEach((s, i) => {
+        s.addEventListener('click', () => setActiveStair(i));
+      });
+
+      if (expEl && stairs.length) {
+        ScrollTrigger.create({
+          trigger: '#experience',
+          start: 'top top',
+          end: isDesktop ? '+=130%' : '+=100%',
+          pin: true,
+          scrub: 0.35,
+          onEnter: () => applySceneAtmosphere(expEl),
+          onEnterBack: () => applySceneAtmosphere(expEl),
+          onUpdate: (self) => {
+            const idx = Math.min(stairs.length - 1, Math.floor(self.progress * stairs.length));
+            setActiveStair(idx);
           }
         });
-        expTl
-          .to('#journey-rail-fill', { scaleX: 1, ease: 'none', duration: 1 }, 0)
-          .to(journeyTrack, { x: () => -getDist(), ease: 'none', duration: 1 }, 0);
       }
 
-      // 5. THE TOOLKIT — pinned on desktop, progressive reveal on mobile
+      // 5. THE TOOLKIT — Step-by-step story animation: each layer drops in, wires into SHIPPED
       const toolkitEl = document.getElementById('toolkit');
       if (isDesktop) {
         const toolkitTl = gsap.timeline({
           scrollTrigger: {
             trigger: '#toolkit',
             start: 'top top',
-            end: '+=55%',
+            end: '+=110%',
             pin: true,
-            scrub: 0.45,
+            scrub: 0.5,
             snap: softSnap,
             onEnter: () => applySceneAtmosphere(toolkitEl),
             onEnterBack: () => applySceneAtmosphere(toolkitEl)
           }
         });
+
+        const steps = ['app', 'data', 'ai', 'cloud'];
+        steps.forEach((key, idx) => {
+          toolkitTl.addLabel(`step-${key}`);
+          toolkitTl
+            .from(`[data-iso-cube="${key}"]`, { opacity: 0, y: -22, scale: 0.86, duration: 0.35 })
+            .from(`[data-iso-layer="${key}"]`, { opacity: 0, x: 28, duration: 0.35 }, '<')
+            .to(`[data-iso-pipe="${key}"]`, { strokeDashoffset: 0, duration: 0.35 }, '<0.15');
+        });
+
         toolkitTl
-          .addLabel('groups')
-          .from('[data-toolkit-group]', { opacity: 0, y: 24, stagger: 0.18, duration: 0.4 })
+          .addLabel('shipped')
+          .from('[data-puzzle-core]', { opacity: 0, scale: 0.72, y: 16, duration: 0.45, ease: 'back.out(1.6)' })
           .addLabel('strip')
-          .from('[data-toolkit-strip]', { opacity: 0, y: 18, duration: 0.35 })
+          .from('[data-toolkit-strip]', { opacity: 0, y: 14, duration: 0.3 })
           .addLabel('certs')
-          .from('[data-toolkit-cert]', { opacity: 0, y: 20, scale: 0.96, stagger: 0.14, duration: 0.35 })
+          .from('[data-cert-tier]', { opacity: 0, y: 20, stagger: 0.14, duration: 0.35 })
+          .from('[data-toolkit-cert]', { opacity: 0, y: 14, stagger: 0.08, duration: 0.3 }, '<0.1')
           .addLabel('toolkitEnd');
       } else {
         ScrollTrigger.create({
@@ -329,7 +349,13 @@
           onEnter: () => applySceneAtmosphere(toolkitEl),
           onEnterBack: () => applySceneAtmosphere(toolkitEl)
         });
-        gsap.from('[data-toolkit-group], [data-toolkit-strip], [data-toolkit-cert]', {
+        gsap.to('[data-iso-pipe]', {
+          strokeDashoffset: 0,
+          stagger: 0.15,
+          duration: 0.5,
+          scrollTrigger: { trigger: '#toolkit', start: 'top 75%', once: true }
+        });
+        gsap.from('[data-iso-layer], [data-toolkit-strip], [data-toolkit-cert]', {
           opacity: 0,
           y: 20,
           stagger: 0.08,
