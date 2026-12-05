@@ -381,7 +381,8 @@
         });
         recTl
           .addLabel('awards')
-          .from('[data-award-row]', { opacity: 0, y: 18, stagger: 0.14, duration: 0.38 })
+          .from('[data-podium-pillar]', { opacity: 0, y: 24, stagger: 0.1, duration: 0.35 }, 0)
+          .from('[data-award-row]', { opacity: 0, y: 16, stagger: 0.1, duration: 0.35 }, 0.08)
           .addLabel('community')
           .from('[data-community-card]', { opacity: 0, y: 24, scale: 0.97, duration: 0.4 })
           .addLabel('recEnd');
@@ -393,7 +394,7 @@
           onEnter: () => applySceneAtmosphere(recEl),
           onEnterBack: () => applySceneAtmosphere(recEl)
         });
-        gsap.from('[data-award-row], [data-community-card]', {
+        gsap.from('[data-podium-pillar], [data-award-row], [data-community-card]', {
           opacity: 0,
           y: 20,
           stagger: 0.08,

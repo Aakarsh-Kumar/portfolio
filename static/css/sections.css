@@ -930,6 +930,17 @@
   }
 }
 
+.awards-stage {
+  display: grid;
+  gap: 1rem;
+}
+
+.podium-iso-svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+}
+
 .award-list {
   display: grid;
   border-top: 2px solid var(--ink);
