@@ -16,12 +16,11 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: opacity 380ms var(--ease-out), visibility 380ms;
+  transition: opacity 220ms var(--ease-out);
 }
 
 .intro-overlay.is-done {
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
 }
 
@@ -170,8 +169,8 @@ body.hero-ready .hero-word {
 }
 
 @keyframes step-glow {
-  0%, 70%, 100% { background: var(--surface); }
-  25% { background: var(--lime); }
+  0%, 70%, 100% { opacity: 0.72; transform: translateY(0); }
+  25% { opacity: 1; transform: translateY(-2px); }
 }
 
 @keyframes ripple-out {
