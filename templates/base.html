@@ -35,15 +35,9 @@
 
   <link rel="preload" href="{{ asset_url('fonts/poppins-800.woff2') }}" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="{{ asset_url('fonts/manrope-400.woff2') }}" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="{{ asset_url('img/hero-bg.webp') }}" as="image" type="image/webp" fetchpriority="high" />
 
-  <link rel="stylesheet" href="{{ asset_url('css/tokens.css') }}" />
-  <link rel="stylesheet" href="{{ asset_url('css/base.css') }}" />
-  <link rel="stylesheet" href="{{ asset_url('css/components.css') }}" />
-  <link rel="stylesheet" href="{{ asset_url('css/sections.css') }}" />
-  <link rel="stylesheet" href="{{ asset_url('css/motion.css') }}" />
-  <link rel="stylesheet" href="{{ asset_url('css/story.css') }}" />
-
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <link rel="stylesheet" href="{{ asset_url('css/app.min.css') }}" />
 </head>
 <body class="story-enabled">
   {% if d.technical.google_tag_manager_id %}

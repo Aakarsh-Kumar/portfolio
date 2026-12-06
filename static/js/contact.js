@@ -4,6 +4,29 @@
   const form = document.getElementById('contact-form');
   if (!form) return;
 
+  // Lazy-load Google reCAPTCHA only when user scrolls near #contact or focuses the form
+  let recaptchaLoaded = false;
+  const loadRecaptcha = () => {
+    if (recaptchaLoaded || document.querySelector('script[src*="recaptcha/api.js"]')) return;
+    recaptchaLoaded = true;
+    const s = document.createElement('script');
+    s.src = 'https://www.google.com/recaptcha/api.js';
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        loadRecaptcha();
+        obs.disconnect();
+      }
+    }, { rootMargin: '300px 0px' });
+    obs.observe(form);
+  }
+  form.addEventListener('focusin', loadRecaptcha, { once: true });
+
   const submitBtn = document.getElementById('contact-submit');
   const submitLabel = submitBtn ? submitBtn.querySelector('.btn-label') : null;
   const statusBox = document.getElementById('form-status');

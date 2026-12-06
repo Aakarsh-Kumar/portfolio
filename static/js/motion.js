@@ -26,7 +26,7 @@
       intro.remove();
       document.body.classList.add('hero-ready');
     } else {
-      const timer = setTimeout(finishIntro, 680);
+      const timer = setTimeout(finishIntro, 260);
       intro.addEventListener('click', () => {
         clearTimeout(timer);
         finishIntro();

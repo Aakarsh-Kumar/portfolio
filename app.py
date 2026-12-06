@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, render_template, request, url_for
+from flask import Flask, jsonify, render_template, request, send_from_directory, url_for
 import json
 import time
 import urllib.parse
@@ -125,6 +125,11 @@ def inject_helpers():
 @app.route('/', methods=["GET"])
 def index():
     return render_template('index.html', d=_get_portfolio_data())
+
+
+@app.route('/favicon.ico')
+def favicon():
+    return send_from_directory(os.path.join(app.static_folder, 'img'), 'favicon.png', mimetype='image/png')
 
 
 @app.route('/portfolio-details')

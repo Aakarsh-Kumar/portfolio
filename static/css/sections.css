@@ -407,7 +407,7 @@
 }
 
 .loop-arc {
-  animation: pipe-flow 14s linear infinite;
+  opacity: 0.75;
 }
 
 .loop-steps {
@@ -788,19 +788,12 @@
 }
 
 .iso-pipe {
-  opacity: 0.3;
-  animation: pipe-flow 12s linear infinite;
+  opacity: 0.35;
 }
 
 .iso-pipe-draw {
   stroke-dasharray: 120;
   stroke-dashoffset: 120;
-}
-
-@keyframes pipe-flow {
-  to {
-    stroke-dashoffset: -120;
-  }
 }
 
 .stack-layers {
